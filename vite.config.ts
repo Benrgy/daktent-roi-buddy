@@ -79,6 +79,11 @@ function renderRouteHtml(template: string, route: RouteMeta) {
   return html.replace(/<div\s+id=["']root["']\s*>\s*<\/div>/i, () => `<div id="root">\n${block}\n</div>`);
 }
 
+export function staticRouteFilename(outputDirectory: string, routePath: string) {
+  const slug = routePath.replace(/^\/+|\/+$/g, "");
+  return slug ? path.join(outputDirectory, `${slug}.html`) : path.join(outputDirectory, "index.html");
+}
+
 function staticRoutePages() {
   let outputDirectory = "";
   return {
@@ -90,9 +95,10 @@ function staticRoutePages() {
     async closeBundle() {
       const template = await readFile(path.join(outputDirectory, "index.html"), "utf8");
       for (const route of routesMeta) {
-        const directory = path.join(outputDirectory, route.path.slice(1));
-        await mkdir(directory, { recursive: true });
-        const filename = path.join(directory, "index.html");
+        // GitHub Pages serves /slug from slug.html without a redirect; a slug/index.html
+        // directory would 301 to /slug/ and conflict with the canonical URL without slash.
+        const filename = staticRouteFilename(outputDirectory, route.path);
+        await mkdir(path.dirname(filename), { recursive: true });
         const expectedHtml = renderRouteHtml(template, route);
         await writeFile(filename, expectedHtml);
         // Fail the build if any generated route file is missing or incomplete.

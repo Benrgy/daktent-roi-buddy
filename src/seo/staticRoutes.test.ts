@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 vi.mock("vite", () => ({ defineConfig: (value: unknown) => value }));
 vi.mock("@vitejs/plugin-react-swc", () => ({ default: () => ({ name: "react-test" }) }));
 vi.mock("lovable-tagger", () => ({ componentTagger: () => ({ name: "tagger-test" }) }));
-import config from "../../vite.config";
+import config, { staticRouteFilename } from "../../vite.config";
 import { routesMeta, getFaqSchema } from "./routesMeta";
 
 it("writes all public route files with self-referencing URLs and preserves app loading", async () => {
@@ -23,7 +23,7 @@ it("writes all public route files with self-referencing URLs and preserves app l
     configure({ root: directory, build: { outDir: "dist" } });
     await closeBundle();
     for (const route of routesMeta) {
-      const html = await readFile(path.join(outDir, route.path.slice(1), "index.html"), "utf8");
+      const html = await readFile(staticRouteFilename(outDir, route.path), "utf8");
       const canonical = html.match(/<link rel="canonical" href="([^"]+)"/g) ?? [];
       expect(canonical).toEqual([`<link rel="canonical" href="${route.canonical}"`]);
       expect(html.match(/<meta property="og:url" content="([^"]+)"/)?.[1]).toBe(route.canonical);
@@ -96,4 +96,9 @@ it("fails the build when an article route has no homepage schema to replace", as
     if (homepage) routesMeta.unshift(homepage);
     await rm(directory, { recursive: true, force: true });
   }
+});
+it("maps routes to slug.html so GitHub Pages serves them without a trailing-slash redirect", () => {
+  expect(staticRouteFilename("/out", "/")).toBe(path.join("/out", "index.html"));
+  expect(staticRouteFilename("/out", "/tweedehands-daktent")).toBe(path.join("/out", "tweedehands-daktent.html"));
+  expect(staticRouteFilename("/out", "/daktent-vs-hotel/")).toBe(path.join("/out", "daktent-vs-hotel.html"));
 });
