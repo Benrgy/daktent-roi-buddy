@@ -107,64 +107,51 @@ export default function Index() {
   };
 
   const savings = results.totalSavings;
+  const profileSavings = useMemo(
+    () => Object.fromEntries(travellers.map(t => [t.key, calculate({ ...defaultInputs, ...presets[t.key].values }).totalSavings])),
+    [],
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* HEADER + HERO */}
-      <header className="bg-[#13221C] text-[#F4F5F1] relative overflow-hidden">
-        <svg aria-hidden="true" className="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 640">
-          {[0, 1, 2, 3, 4, 5].map(i => (
-            <path key={i} d={`M0 ${380 + i * 40} C 300 ${300 + i * 40}, 520 ${460 + i * 40}, 820 ${370 + i * 40} S 1260 ${300 + i * 40}, 1440 ${360 + i * 40}`} fill="none" stroke="#8FC6A9" strokeWidth="1.5" />
-          ))}
-        </svg>
+      {/* HEADER + HERO: sfeerfoto over de volle breedte */}
+      <header className="relative bg-[#13221C] text-[#F4F5F1] overflow-hidden">
+        <img
+          src={heroImg}
+          {...{ fetchpriority: "high" }}
+          alt="Auto met opengeklapte Peter Penthouse daktent tussen de dennen in de avondzon"
+          width={1200}
+          height={675}
+          className="absolute inset-0 w-full h-full object-cover object-[62%_50%] md:object-[70%_50%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#13221C]/45 via-[#13221C]/70 to-[#13221C]/90 md:bg-gradient-to-r md:from-[#13221C]/95 md:via-[#13221C]/80 md:via-40% md:to-transparent" />
         <nav className="relative max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <SiteLogo />
           <div className="flex items-center gap-1 sm:gap-6 text-sm">
-            <a href="#calculator" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Calculator</a>
-            <a href="#verder" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Vergelijkingen</a>
-            <a href="#werkwijze" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Werkwijze</a>
-            <a href="#calculator" className="sm:hidden inline-flex items-center min-h-[44px] px-4 rounded-lg bg-white/10 font-semibold">Reken uit</a>
+            <a href="#calculator" className="hidden sm:inline-flex items-center min-h-[44px] text-[#E3EAE5] hover:text-white">Calculator</a>
+            <a href="#verder" className="hidden sm:inline-flex items-center min-h-[44px] text-[#E3EAE5] hover:text-white">Vergelijkingen</a>
+            <a href="#werkwijze" className="hidden sm:inline-flex items-center min-h-[44px] text-[#E3EAE5] hover:text-white">Werkwijze</a>
+            <a href="#calculator" className="sm:hidden inline-flex items-center min-h-[44px] px-4 rounded-lg bg-white/15 font-semibold">Reken uit</a>
           </div>
         </nav>
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-10 md:pt-12 md:pb-16 grid md:grid-cols-[1.05fr_1fr] gap-8 md:gap-12 items-center">
-          <div>
-            <p className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[#8FC6A9] mb-4">Onafhankelijke rekenhulp · gratis · zonder account</p>
-            <h1 className="font-display text-[40px] leading-[1.04] md:text-[60px] font-extrabold">{seo.h1}</h1>
-            <p className="mt-4 mb-7 text-lg md:text-[19px] leading-relaxed text-[#C9D5CE] max-w-[540px]">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-28 md:pt-14 md:pb-40">
+          <div className="max-w-[600px]">
+            <p className="text-[12px] md:text-[13px] font-semibold tracking-[0.12em] uppercase text-[#8FC6A9] mb-3 md:mb-4">Onafhankelijke rekenhulp · gratis · zonder account</p>
+            <h1 className="font-display text-[40px] leading-[1.03] md:text-[66px] md:leading-none font-extrabold">{seo.h1}</h1>
+            <p className="mt-4 mb-7 text-[17px] md:text-[19px] leading-relaxed text-[#E3EAE5] max-w-[520px]">
               Meer weekenden weg, minder hotelrekeningen. Vul drie dingen in en zie meteen wat jij bespaart tegenover een hotel, camper of caravan.
             </p>
             <a ref={heroRef} href="#calculator" className="inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-xl bg-[#E59A2F] text-[#13221C] font-bold hover:bg-[#f0a843] transition-colors">
               Reken het uit <ArrowDown className="w-[18px] h-[18px]" />
             </a>
           </div>
-          <div className="relative">
-            <img
-              src={heroImg}
-              {...{ fetchpriority: "high" }}
-              alt="Auto met opengeklapte Peter Penthouse daktent tussen de dennen in de avondzon"
-              width={1200}
-              height={675}
-              className="w-full h-[240px] md:h-[420px] object-cover rounded-2xl"
-            />
-            <div className="absolute left-3 md:-left-5 bottom-3 md:bottom-7 bg-white text-[#13221C] rounded-xl px-4 py-3 shadow-xl flex items-center gap-3">
-              <Mountain className="w-6 h-6 text-primary" aria-hidden="true" />
-              <span className="flex flex-col">
-                <span className="text-xs text-muted-foreground tabular-nums">Bij {inputs.nightsPerYear} nachten per jaar, {inputs.years} jaar</span>
-                <span className="font-display text-lg font-extrabold tabular-nums">
-                  {savings >= 0 ? `${euro(savings)} bespaard` : `${euro(-savings)} duurder`}
-                </span>
-              </span>
-            </div>
-          </div>
         </div>
       </header>
 
-      {/* CALCULATOR */}
-      <main id="calculator" className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 md:pt-10 scroll-mt-2">
-        <h2 className="font-display text-[26px] md:text-[32px] font-bold">Welke reiziger ben jij?</h2>
-        <p className="mt-1 mb-4 text-muted-foreground">Kies wat het meest op jou lijkt. De calculator vult zich dan alvast in.</p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+      {/* CALCULATOR: schuift over de foto heen, invoer en uitkomst direct in beeld */}
+      <main id="calculator" className="relative max-w-6xl mx-auto px-4 sm:px-8 -mt-20 md:-mt-28 scroll-mt-3">
+        <div className="flex items-center gap-2 mb-4 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 [scrollbar-width:none]">
+          <span className="flex-none text-sm font-semibold text-white mr-1">Snel invullen:</span>
           {travellers.map((t) => {
             const on = activePreset === t.key;
             return (
@@ -173,22 +160,16 @@ export default function Index() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => handlePreset(t.key)}
-                className={`flex flex-col lg:flex-row lg:items-stretch text-left overflow-hidden rounded-2xl bg-card transition-shadow ${on ? "border-2 border-primary shadow-[0_14px_30px_-18px_rgba(30,106,76,0.7)]" : "border border-border hover:shadow-md"}`}
+                className={`flex-none inline-flex items-center gap-2 min-h-[44px] pl-1.5 pr-4 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${on ? "bg-white text-[#13221C] border-2 border-[#E59A2F]" : "bg-white/15 text-white border border-white/40 backdrop-blur-sm hover:bg-white/25"}`}
               >
-                <img src={t.img} alt={t.alt} loading="lazy" width={640} height={426} className="w-full h-[84px] sm:h-[130px] lg:w-[104px] lg:h-auto lg:min-h-[104px] lg:self-stretch lg:flex-none object-cover" />
-                <span className="flex flex-col justify-center gap-1 p-3 lg:py-2">
-                  <span className="flex flex-col">
-                    <span className="font-display text-[15px] lg:text-base font-bold leading-tight">{t.title}</span>
-                    <span className="hidden sm:block lg:hidden xl:block text-[13px] leading-snug text-muted-foreground">{t.text}</span>
-                  </span>
-                  <span className="text-xs lg:text-sm font-bold text-primary whitespace-nowrap tabular-nums">{presets[t.key].values.nightsPerYear} nachten</span>
-                </span>
+                <img src={t.img} alt="" width={32} height={32} className="w-8 h-8 rounded-full object-cover" />
+                {t.title}
               </button>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-8">
           <div className="lg:col-span-2 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1">
             <InputSection inputs={inputs} onChange={handleChange} editedFields={editedFields} />
           </div>
@@ -197,6 +178,42 @@ export default function Index() {
           </div>
         </div>
       </main>
+
+      {/* HERKEN JEZELF: grote sfeerfoto's met de uitkomst per reiziger */}
+      <section id="reizigers" className="max-w-6xl mx-auto pt-16 md:pt-24">
+        <div className="px-4 sm:px-8">
+          <p className="text-[13px] font-semibold tracking-[0.12em] uppercase text-primary mb-2">Herken jij jezelf?</p>
+          <h2 className="font-display text-[30px] md:text-[44px] leading-[1.05] font-extrabold">Welke reiziger ben jij?</h2>
+          <p className="mt-2 mb-6 text-muted-foreground md:text-[17px] max-w-[620px]">Vier manieren van reizen, elk met een eigen uitkomst. Kies er een en de calculator rekent met dat profiel.</p>
+        </div>
+        <div className="flex lg:grid lg:grid-cols-4 gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory px-4 sm:px-8 pb-2 [scrollbar-width:none]">
+          {travellers.map((t) => {
+            const on = activePreset === t.key;
+            const preset = presets[t.key].values;
+            const save = profileSavings[t.key];
+            return (
+              <button
+                key={t.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => { handlePreset(t.key); document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                className={`group relative flex-none w-[250px] lg:w-auto h-[330px] lg:h-[420px] snap-start flex flex-col justify-end overflow-hidden rounded-[20px] bg-[#13221C] text-left ${on ? "ring-4 ring-[#E59A2F]" : ""}`}
+              >
+                <img src={t.img} alt={t.alt} loading="lazy" width={640} height={704} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent from-25% to-[#13221C]/95 to-80%" />
+                <span className="relative flex flex-col gap-1 p-4 lg:p-5 text-white">
+                  <span className="text-xs lg:text-[13px] font-semibold tracking-[0.06em] uppercase text-[#BFE3CF] tabular-nums">{preset.nightsPerYear} nachten per jaar</span>
+                  <span className="font-display text-[22px] lg:text-2xl font-extrabold leading-tight">{t.title}</span>
+                  <span className="text-sm lg:text-[15px] text-[#F4F5F1] tabular-nums">
+                    {save > 0 ? `${euro(save)} voordeliger dan hotels in ${preset.years ?? 5} jaar` : "Bij deze aantallen nog niet voordeliger"}
+                  </span>
+                  <span className="mt-2 text-sm font-bold text-[#F2B960]">Reken met dit profiel →</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* WAAROM */}
       <section id="waarom" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-24">
