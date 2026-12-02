@@ -24,7 +24,7 @@ function SliderInput({ label, value, min, max, step = 1, unit, onChange }: {
           key={value}
           initial={{ scale: 1.2, color: "hsl(155 45% 28%)" }}
           animate={{ scale: 1 }}
-          className="text-sm font-bold text-primary"
+          className="text-sm font-bold text-primary whitespace-nowrap"
         >
           {value} {unit}
         </motion.span>
@@ -78,9 +78,9 @@ function EuroInput({ label, value, onChange, tooltip, example = true }: {
 
 function PresetRow({ presets, onSelect }: { presets: { label: string; value: number }[]; onSelect: (v: number) => void }) {
   return (
-    <div className="flex flex-wrap gap-1.5 mt-1">
+    <div className="flex flex-wrap gap-2 mt-2">
       {presets.map((p) => (
-        <button key={p.label} onClick={() => onSelect(p.value)} className="preset-btn text-xs">
+        <button key={p.label} onClick={() => onSelect(p.value)} className="preset-btn">
           {p.label}
         </button>
       ))}
@@ -140,7 +140,7 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
       <SectionCard icon={<Calendar className="w-4 h-4 text-primary" />} title="Jouw situatie" index={0}>
         <p className="text-sm text-muted-foreground -mt-2">Vooraf ingevuld met voorbeeldwaarden. Pas ze aan voor jouw uitkomst.</p>
         <SliderInput
-          label="Hoeveel nachten per jaar ga je kamperen/reizen?"
+          label="Nachten per jaar op reis"
           value={inputs.nightsPerYear} min={5} max={60} unit="nachten"
           onChange={(v) => onChange({ nightsPerYear: v })}
         />
@@ -177,7 +177,7 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
 
       <MoreBlock title="Meer instellingen" hint="Looptijd, personen, camping, eten, dakdragers">
         <SliderInput
-          label="Over hoeveel jaar wil je dit berekenen?"
+          label="Over hoeveel jaar rekenen?"
           value={inputs.years} min={1} max={10} unit="jaar"
           onChange={(v) => onChange({ years: v })}
         />

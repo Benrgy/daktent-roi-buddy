@@ -12,6 +12,7 @@ import proberenImg from "@/assets/reiziger-proberen.webp";
 import weekendImg from "@/assets/reiziger-weekend.webp";
 import gezinImg from "@/assets/reiziger-gezin.webp";
 import roadtripImg from "@/assets/reiziger-roadtrip.webp";
+import { SiteLogo } from "@/components/SiteLogo";
 import { useRouteSeo } from "@/seo/useRouteSeo";
 
 const PP_URL = "https://www.peter-penthouse.com/?ref=calculator";
@@ -41,21 +42,6 @@ const quotes = [
   { text: "Eerste ervaring met een daktent, snel en eenvoudig op te zetten en matras ligt heerlijk.", who: "Hans Maathuis, gezin met kinderen", source: "daktent.nl", url: "https://daktent.nl/over-ons/reviews/" },
 ];
 
-function Logo() {
-  return (
-    <a href="/" className="flex items-center gap-2.5">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#1E6A4C" />
-        <path d="M6 20h20M9 20l7-9 7 9" fill="none" stroke="#F4F5F1" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M7 24h18" stroke="#E59A2F" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-      <span className="font-display text-lg font-bold text-[#F4F5F1]">
-        Daktent<span className="text-[#8FC6A9]">ROI</span>
-      </span>
-    </a>
-  );
-}
-
 export default function Index() {
   const seo = useRouteSeo("/");
   const [inputs, setInputs] = useState<CalculatorInputs>(() => {
@@ -68,7 +54,7 @@ export default function Index() {
   const [shareOpen, setShareOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLAnchorElement>(null);
 
   const results = useMemo(() => calculate(inputs), [inputs]);
 
@@ -113,19 +99,19 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* HEADER + HERO */}
-      <header ref={heroRef} className="bg-[#13221C] text-[#F4F5F1] relative overflow-hidden">
+      <header className="bg-[#13221C] text-[#F4F5F1] relative overflow-hidden">
         <svg aria-hidden="true" className="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 640">
           {[0, 1, 2, 3, 4, 5].map(i => (
             <path key={i} d={`M0 ${380 + i * 40} C 300 ${300 + i * 40}, 520 ${460 + i * 40}, 820 ${370 + i * 40} S 1260 ${300 + i * 40}, 1440 ${360 + i * 40}`} fill="none" stroke="#8FC6A9" strokeWidth="1.5" />
           ))}
         </svg>
         <nav className="relative max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-          <Logo />
+          <SiteLogo />
           <div className="flex items-center gap-1 sm:gap-6 text-sm">
-            <a href="#calculator" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Calculator</a>
-            <a href="#verder" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Vergelijkingen</a>
-            <a href="#werkwijze" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Werkwijze</a>
-            <a href="#calculator" className="sm:hidden px-3 py-2 rounded-lg bg-white/10 font-semibold">Reken uit</a>
+            <a href="#calculator" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Calculator</a>
+            <a href="#verder" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Vergelijkingen</a>
+            <a href="#werkwijze" className="hidden sm:inline-flex items-center min-h-[44px] text-[#C9D5CE] hover:text-white">Werkwijze</a>
+            <a href="#calculator" className="sm:hidden inline-flex items-center min-h-[44px] px-4 rounded-lg bg-white/10 font-semibold">Reken uit</a>
           </div>
         </nav>
 
@@ -136,7 +122,7 @@ export default function Index() {
             <p className="mt-4 mb-7 text-lg md:text-[19px] leading-relaxed text-[#C9D5CE] max-w-[540px]">
               Meer weekenden weg, minder hotelrekeningen. Vul drie dingen in en zie meteen wat jij bespaart tegenover een hotel, camper of caravan.
             </p>
-            <a href="#calculator" className="inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-xl bg-[#E59A2F] text-[#13221C] font-bold hover:bg-[#f0a843] transition-colors">
+            <a ref={heroRef} href="#calculator" className="inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-xl bg-[#E59A2F] text-[#13221C] font-bold hover:bg-[#f0a843] transition-colors">
               Reken het uit <ArrowDown className="w-[18px] h-[18px]" />
             </a>
           </div>
@@ -178,7 +164,7 @@ export default function Index() {
                 className={`flex flex-col text-left overflow-hidden rounded-2xl bg-card transition-shadow ${on ? "border-2 border-primary shadow-[0_14px_30px_-18px_rgba(30,106,76,0.7)]" : "border border-border hover:shadow-md"}`}
               >
                 <img src={t.img} alt={t.alt} loading="lazy" width={640} height={426} className="w-full h-[110px] sm:h-[160px] lg:h-[220px] object-cover" />
-                <span className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-3 p-3 lg:p-4">
+                <span className="flex flex-col gap-1 p-3 lg:p-4">
                   <span className="flex flex-col">
                     <span className="font-display text-[15px] lg:text-lg font-bold leading-tight">{t.title}</span>
                     <span className="hidden sm:block text-sm text-muted-foreground">{t.text}</span>
@@ -271,7 +257,7 @@ export default function Index() {
               <a href={PP_URL} target="_blank" rel="noopener sponsored" onClick={() => trackPeterPenthouseClick("home_uitgelicht")} className="inline-flex items-center min-h-[48px] px-5 rounded-xl bg-[#13221C] text-white font-semibold hover:bg-[#22382f]">
                 Bekijk bij Peter Penthouse
               </a>
-              <a href="/peter-penthouse-daktent" className="font-semibold text-primary underline underline-offset-4">Specificaties en kosten per nacht</a>
+              <a href="/peter-penthouse-daktent" className="inline-flex items-center min-h-[44px] font-semibold text-primary underline underline-offset-4">Specificaties en kosten per nacht</a>
             </div>
             <p className="mt-4 text-[13px] text-muted-foreground">Links naar peter-penthouse.com bevatten een verwijzingscode. Dit heeft geen invloed op de calculator.</p>
           </div>
@@ -299,16 +285,16 @@ export default function Index() {
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
             <div>
-              <Logo />
+              <SiteLogo />
               <p className="mt-3 text-sm leading-relaxed max-w-xs">Onafhankelijke rekenhulp voor wie twijfelt over een daktent. De uitkomst is een indicatie op basis van jouw invoer.</p>
             </div>
-            <nav aria-label="Rekenhulpen" className="flex flex-col gap-2.5 text-sm">
+            <nav aria-label="Rekenhulpen" className="flex flex-col text-sm [&>a]:py-2">
               <span className="text-[#F4F5F1] font-semibold">Rekenhulpen</span>
               <a href="#calculator" className="hover:text-white">Daktent ROI-calculator</a>
               <a href="/daktent-huren-of-kopen" className="hover:text-white">Huren of kopen</a>
               <a href="/tweedehands-daktent" className="hover:text-white">Tweedehands of nieuw</a>
             </nav>
-            <nav aria-label="Vergelijkingen" className="flex flex-col gap-2.5 text-sm">
+            <nav aria-label="Vergelijkingen" className="flex flex-col text-sm [&>a]:py-2">
               <span className="text-[#F4F5F1] font-semibold">Vergelijkingen</span>
               <a href="/daktent-vs-hotel" className="hover:text-white">Daktent vs hotel</a>
               <a href="/daktent-vs-camper" className="hover:text-white">Daktent vs camper</a>

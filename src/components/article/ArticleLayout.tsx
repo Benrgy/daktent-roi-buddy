@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronUp, Menu, X } from "lucide-react";
-import logoImg from "/logo-64.png";
+import { SiteLogo } from "@/components/SiteLogo";
 
 interface TOCItem {
   id: string;
@@ -60,19 +60,16 @@ export function ArticleLayout({
   return (
     <div className="min-h-screen bg-background">
       {/* Sticky nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background sm:bg-background/95 backdrop-blur-lg shadow-sm border-b border-border/50">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#13221C] text-[#F4F5F1] shadow-sm">
         <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2">
-            <img src={logoImg} alt="Daktent ROI Calculator" width={28} height={28} className="w-7 h-7" />
-            <span className="font-bold text-sm text-foreground">Daktent ROI Calculator</span>
-          </a>
+          <SiteLogo />
           <div className="flex items-center gap-2">
-            <a href="/#calculator" className="px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all">
-              Bereken Besparing
+            <a href="/#calculator" className="inline-flex items-center min-h-[40px] px-4 rounded-lg text-sm font-bold bg-[#E59A2F] text-[#13221C] hover:bg-[#f0a843] transition-all">
+              Reken het uit
             </a>
             <button
               onClick={() => setTocOpen(!tocOpen)}
-              className="lg:hidden p-2 rounded-lg hover:bg-muted"
+              className="lg:hidden p-2.5 rounded-lg hover:bg-white/10"
               aria-label="Inhoudsopgave"
             >
               {tocOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

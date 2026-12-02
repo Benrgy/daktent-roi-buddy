@@ -152,10 +152,10 @@ export function PdfExportButton({ results, inputs }: PdfExportProps) {
     <button
       onClick={handleExport}
       disabled={generating}
-      className="w-full py-3 rounded-xl border-2 border-primary/20 text-foreground font-semibold flex items-center justify-center gap-2 hover:bg-primary/5 hover:border-primary/30 transition-all disabled:opacity-60"
+      className="w-full min-h-[48px] py-3 rounded-xl border-2 border-primary/20 text-foreground font-semibold flex items-center justify-center gap-2 hover:bg-primary/5 hover:border-primary/30 transition-all disabled:opacity-60"
     >
       <FileDown className="w-4 h-4 text-primary" />
-      {generating ? "Rapport genereren..." : "📄 Download PDF Rapport"}
+      {generating ? "Rapport genereren..." : "Download PDF-rapport"}
     </button>
   );
 }

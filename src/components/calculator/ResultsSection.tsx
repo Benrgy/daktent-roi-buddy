@@ -168,9 +168,9 @@ function CostBreakdownCard({ title, emoji, breakdown, color }: {
 }
 
 const scenarioTabs: { key: ScenarioTab; label: string; emoji: string }[] = [
-  { key: "hotel", label: "vs Hotel", emoji: "🏨" },
-  { key: "camper", label: "vs Camper Huur", emoji: "🚐" },
-  { key: "caravan", label: "vs Caravan", emoji: "🏠" },
+  { key: "hotel", label: "Hotel", emoji: "🏨" },
+  { key: "camper", label: "Camper huren", emoji: "🚐" },
+  { key: "caravan", label: "Caravan", emoji: "🏠" },
 ];
 
 export function ResultsSection({ results, inputs, onShare, isExample, onChoose }: ResultsSectionProps) {
@@ -216,15 +216,15 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
           <button
             key={tab.key}
             onClick={() => { setActiveTab(tab.key); onChoose?.(); }}
-            className={`flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 ${
+            aria-pressed={activeTab === tab.key}
+            className={`flex-1 min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-all duration-200 ${
               activeTab === tab.key
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <span className="mr-1">{tab.emoji}</span>
             <span className="hidden sm:inline">{tab.label}</span>
-            <span className="sm:hidden">{tab.label.replace("vs ", "")}</span>
+            <span className="sm:hidden">{tab.label.replace(" huren", "")}</span>
           </button>
         ))}
       </div>
@@ -267,7 +267,7 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
           transition={{ duration: 0.4 }}
           className={`p-4 rounded-xl text-center font-bold text-lg ${data.savings > 0 ? "bg-primary/10 text-primary" : "bg-danger/10 text-danger"}`}
         >
-          💰 VERSCHIL: {formatEuro(Math.abs(data.savings))} {data.savings > 0 ? "BESPAARD" : "DUURDER"} met daktent
+          Verschil: {formatEuro(Math.abs(data.savings))} {data.savings > 0 ? "bespaard" : "duurder"} met een daktent
         </motion.div>
 
         {/* Chart */}
@@ -318,11 +318,10 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
         </>
       )}
 
-      {/* Share image generator */}
-      <ShareImageButton results={results} inputs={inputs} />
-
-      {/* PDF Export */}
-      <PdfExportButton results={results} inputs={inputs} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <ShareImageButton results={results} inputs={inputs} />
+        <PdfExportButton results={results} inputs={inputs} />
+      </div>
 
       {/* Share button */}
       <button
@@ -330,7 +329,7 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
         className="w-full py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold flex items-center justify-center gap-2 hover:bg-secondary/80 transition-all"
       >
         <Share2 className="w-4 h-4" />
-        📤 Deel Via WhatsApp/Email
+        Deel via WhatsApp of e-mail
       </button>
     </div>
   );

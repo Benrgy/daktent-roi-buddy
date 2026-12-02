@@ -165,10 +165,10 @@ export function ShareImageButton({ results, inputs }: ShareImageGeneratorProps) 
       <button
         onClick={handleGenerate}
         disabled={generating}
-        className="w-full py-3 rounded-xl bg-accent text-accent-foreground font-semibold flex items-center justify-center gap-2 hover:bg-accent/90 transition-all shadow-md disabled:opacity-60"
+        className="w-full min-h-[48px] py-3 rounded-xl bg-accent text-[#13221C] font-semibold flex items-center justify-center gap-2 hover:bg-accent/90 transition-all shadow-md disabled:opacity-60"
       >
         <Instagram className="w-4 h-4" />
-        {generating ? "Afbeelding maken..." : "📸 Maak Deelbare Afbeelding"}
+        {generating ? "Afbeelding maken..." : "Maak deelbare afbeelding"}
       </button>
 
       <AnimatePresence>
