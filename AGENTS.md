@@ -3,3 +3,19 @@
 - Store attributed rental and purchase example prices in `src/data/prijzen.ts` and import them into the relevant articles, so examples share one source of truth.
 - Keep public route SEO, shared FAQ questions/answers and literal static article excerpts in `src/seo/routesMeta.ts`, consumed by the pages, client SEO hook and build-only Vite static-route plugin; validate route-specific canonical and JSON-LD output so browser and crawler FAQ content agree.
 - Track calculator interaction and edited price fields separately from numerical inputs, so untouched defaults remain identifiable without changing calculation results.
+
+## Rode CI is een blokkade (sinds 02-12-2026)
+
+Aanleiding: op lokaalalgarve faalde de workflow Poort van 26-11 tot 02-12-2026
+op 38 pushes achter elkaar door één ontbrekend veld; de eigenaar kreeg bij elke
+push een foutmail. Dit geldt voor elke sessie en elke agent in deze repo:
+
+- **Vóór de eerste push in een sessie:** bekijk de laatste run van de
+  workflow of pipeline. Staat die op rood, lees dan eerst het log en herstel of
+  meld het. Nooit verder pushen op een rode stand.
+- **Vóór elke push:** draai de controles die de workflow zelf draait (lint,
+  tests, build). Nooit pushen met `--no-verify`.
+- **Ná elke push:** wacht op de run en noem de uitslag in het verslag. Rood =
+  in dezelfde beurt herstellen; pas daarna publiceren of afronden.
+- **Een workflow die niet meer nodig is** meld je aan de eigenaar met het
+  voorstel hem uit te zetten; laat hem niet rood doorlopen.
