@@ -177,10 +177,10 @@ export default function Index() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-8">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1">
             <InputSection inputs={inputs} onChange={handleChange} editedFields={editedFields} />
           </div>
-          <div id="resultaat" ref={resultRef} className="lg:col-span-3 lg:sticky lg:top-6 lg:self-start scroll-mt-4">
+          <div id="resultaat" ref={resultRef} className="lg:col-span-3 scroll-mt-4">
             <ResultsSection results={results} inputs={inputs} isExample={!hasInteracted} onChoose={() => setHasInteracted(true)} onShare={() => setShareOpen(true)} />
           </div>
         </div>
