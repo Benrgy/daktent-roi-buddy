@@ -161,10 +161,10 @@ export default function Index() {
       </header>
 
       {/* CALCULATOR */}
-      <main id="calculator" className="max-w-6xl mx-auto px-4 sm:px-8 pt-10 md:pt-14 scroll-mt-4">
+      <main id="calculator" className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 md:pt-10 scroll-mt-2">
         <h2 className="font-display text-[26px] md:text-[32px] font-bold">Welke reiziger ben jij?</h2>
-        <p className="mt-1 mb-5 text-muted-foreground">Kies wat het meest op jou lijkt. De calculator vult zich dan alvast in.</p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+        <p className="mt-1 mb-4 text-muted-foreground">Kies wat het meest op jou lijkt. De calculator vult zich dan alvast in.</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {travellers.map((t) => {
             const on = activePreset === t.key;
             return (
@@ -173,13 +173,13 @@ export default function Index() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => handlePreset(t.key)}
-                className={`flex flex-col text-left overflow-hidden rounded-2xl bg-card transition-shadow ${on ? "border-2 border-primary shadow-[0_14px_30px_-18px_rgba(30,106,76,0.7)]" : "border border-border hover:shadow-md"}`}
+                className={`flex flex-col lg:flex-row lg:items-stretch text-left overflow-hidden rounded-2xl bg-card transition-shadow ${on ? "border-2 border-primary shadow-[0_14px_30px_-18px_rgba(30,106,76,0.7)]" : "border border-border hover:shadow-md"}`}
               >
-                <img src={t.img} alt={t.alt} loading="lazy" width={640} height={426} className="w-full h-[110px] sm:h-[160px] lg:h-[220px] object-cover" />
-                <span className="flex flex-col gap-1 p-3 lg:p-4">
+                <img src={t.img} alt={t.alt} loading="lazy" width={640} height={426} className="w-full h-[84px] sm:h-[130px] lg:w-[104px] lg:h-auto lg:min-h-[104px] lg:self-stretch lg:flex-none object-cover" />
+                <span className="flex flex-col justify-center gap-1 p-3 lg:py-2">
                   <span className="flex flex-col">
-                    <span className="font-display text-[15px] lg:text-lg font-bold leading-tight">{t.title}</span>
-                    <span className="hidden sm:block text-sm text-muted-foreground">{t.text}</span>
+                    <span className="font-display text-[15px] lg:text-base font-bold leading-tight">{t.title}</span>
+                    <span className="hidden sm:block lg:hidden xl:block text-[13px] leading-snug text-muted-foreground">{t.text}</span>
                   </span>
                   <span className="text-xs lg:text-sm font-bold text-primary whitespace-nowrap tabular-nums">{presets[t.key].values.nightsPerYear} nachten</span>
                 </span>
@@ -188,7 +188,7 @@ export default function Index() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-6">
           <div className="lg:col-span-2 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1">
             <InputSection inputs={inputs} onChange={handleChange} editedFields={editedFields} />
           </div>
