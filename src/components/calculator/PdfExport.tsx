@@ -29,7 +29,7 @@ function generatePdfHtml(results: CalculatorResults, inputs: CalculatorInputs): 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'DM Sans',sans-serif; color:#2a2018; background:#fff; }
+  body { font-family:'Instrument Sans',sans-serif; color:#2a2018; background:#fff; }
   @page { size:A4; margin:0; }
   .page { width:210mm; min-height:297mm; padding:20mm 25mm; }
   .header { text-align:center; margin-bottom:30px; padding-bottom:20px; border-bottom:3px solid #1a5c3a; }

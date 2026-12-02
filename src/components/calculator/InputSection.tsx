@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { CalculatorInputs } from "@/lib/calculator";
-import { Info, Calendar, Tent, Hotel, Coins, Truck, Home } from "lucide-react";
+import { Info, Calendar, ChevronDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { motion } from "framer-motion";
 
@@ -117,35 +117,33 @@ function SectionCard({ icon, title, children, index, accentColor }: SectionCardP
   );
 }
 
+function MoreBlock({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <details className="group card-elevated overflow-hidden">
+      <summary className="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4 min-h-[56px] [&::-webkit-details-marker]:hidden">
+        <span className="flex flex-col">
+          <span className="font-semibold text-foreground">{title}</span>
+          <span className="text-xs text-muted-foreground">{hint}</span>
+        </span>
+        <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform group-open:rotate-180 flex-none" aria-hidden="true" />
+      </summary>
+      <div className="space-y-4 px-5 pb-5 pt-1 border-t border-border">
+        {children}
+      </div>
+    </details>
+  );
+}
+
 export function InputSection({ inputs, onChange, editedFields = [] }: InputSectionProps) {
   return (
-    <div className="space-y-5">
-      <SectionCard icon={<Calendar className="w-4 h-4 text-primary" />} title="Je Vakantie Gewoontes" index={0}>
+    <div className="space-y-4">
+      <SectionCard icon={<Calendar className="w-4 h-4 text-primary" />} title="Jouw situatie" index={0}>
+        <p className="text-sm text-muted-foreground -mt-2">Vooraf ingevuld met voorbeeldwaarden. Pas ze aan voor jouw uitkomst.</p>
         <SliderInput
           label="Hoeveel nachten per jaar ga je kamperen/reizen?"
           value={inputs.nightsPerYear} min={5} max={60} unit="nachten"
           onChange={(v) => onChange({ nightsPerYear: v })}
         />
-        <SliderInput
-          label="Over hoeveel jaar wil je dit berekenen?"
-          value={inputs.years} min={1} max={10} unit="jaar"
-          onChange={(v) => onChange({ years: v })}
-        />
-        <div className="space-y-1.5">
-          <label htmlFor="calc-persons" className="text-sm font-medium text-foreground">Gemiddeld aantal personen per trip?</label>
-          <select
-            id="calc-persons" value={inputs.persons}
-            onChange={(e) => onChange({ persons: Number(e.target.value) })}
-            className="w-full px-3 py-2.5 rounded-lg border border-input bg-card text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
-          >
-            {[1, 2, 3, 4, 5].map((n) => (
-              <option key={n} value={n}>{n}{n === 5 ? "+" : ""} {n === 1 ? "persoon" : "personen"}</option>
-            ))}
-          </select>
-        </div>
-      </SectionCard>
-
-      <SectionCard icon={<Tent className="w-4 h-4 text-primary" />} title="Daktent Kosten" index={1} accentColor="bg-accent/40">
         <div>
           <EuroInput label="Daktent aankoopprijs:" value={inputs.tentPrice} example={!editedFields.includes("tentPrice")}  onChange={(v) => onChange({ tentPrice: v })} />
           <PresetRow
@@ -164,6 +162,37 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
             <span className="text-[10px] bg-primary-foreground/20 px-1.5 py-0.5 rounded-full">Uitgelicht</span>
           </button>
         </div>
+        <div>
+          <EuroInput label="Gemiddelde hotel/Airbnb prijs per nacht:" value={inputs.hotelPricePerNight} example={!editedFields.includes("hotelPricePerNight")}  onChange={(v) => onChange({ hotelPricePerNight: v })} />
+          <PresetRow
+            presets={[
+              { label: "Budget €60", value: 60 },
+              { label: "Mid €100", value: 100 },
+              { label: "Premium €150", value: 150 },
+            ]}
+            onSelect={(v) => onChange({ hotelPricePerNight: v })}
+          />
+        </div>
+      </SectionCard>
+
+      <MoreBlock title="Meer instellingen" hint="Looptijd, personen, camping, eten, dakdragers">
+        <SliderInput
+          label="Over hoeveel jaar wil je dit berekenen?"
+          value={inputs.years} min={1} max={10} unit="jaar"
+          onChange={(v) => onChange({ years: v })}
+        />
+        <div className="space-y-1.5">
+          <label htmlFor="calc-persons" className="text-sm font-medium text-foreground">Gemiddeld aantal personen per trip?</label>
+          <select
+            id="calc-persons" value={inputs.persons}
+            onChange={(e) => onChange({ persons: Number(e.target.value) })}
+            className="w-full px-3 py-2.5 rounded-lg border border-input bg-card text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+          >
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>{n}{n === 5 ? "+" : ""} {n === 1 ? "persoon" : "personen"}</option>
+            ))}
+          </select>
+        </div>
         <EuroInput label="Dakdrager kosten:" value={inputs.roofRackPrice} example={!editedFields.includes("roofRackPrice")}  onChange={(v) => onChange({ roofRackPrice: v })}
           tooltip="Alleen als je nog geen dakdrager hebt" />
         <EuroInput label="Jaarlijks onderhoud:" value={inputs.maintenancePerYear} example={!editedFields.includes("maintenancePerYear")}  onChange={(v) => onChange({ maintenancePerYear: v })}
@@ -180,20 +209,6 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
             <option value={30}>Garage huur €30/maand</option>
             <option value={50}>Opslag €50/maand</option>
           </select>
-        </div>
-      </SectionCard>
-
-      <SectionCard icon={<Hotel className="w-4 h-4 text-primary" />} title="Alternatief Kosten" index={2} accentColor="bg-warning/40">
-        <div>
-          <EuroInput label="Gemiddelde hotel/Airbnb prijs per nacht:" value={inputs.hotelPricePerNight} example={!editedFields.includes("hotelPricePerNight")}  onChange={(v) => onChange({ hotelPricePerNight: v })} />
-          <PresetRow
-            presets={[
-              { label: "Budget €60", value: 60 },
-              { label: "Mid €100", value: 100 },
-              { label: "Premium €150", value: 150 },
-            ]}
-            onSelect={(v) => onChange({ hotelPricePerNight: v })}
-          />
         </div>
         <EuroInput label="Campsite prijs per nacht:" value={inputs.campsitePricePerNight} example={!editedFields.includes("campsitePricePerNight")}  onChange={(v) => onChange({ campsitePricePerNight: v })}
           tooltip="Gemiddelde kosten per nacht op een camping met daktent" />
@@ -216,24 +231,20 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
           <EuroInput label="Eten hotel/dag:" value={inputs.hotelFoodPerDay} example={!editedFields.includes("hotelFoodPerDay")}  onChange={(v) => onChange({ hotelFoodPerDay: v })} />
           <EuroInput label="Eten daktent/dag:" value={inputs.tentFoodPerDay} example={!editedFields.includes("tentFoodPerDay")}  onChange={(v) => onChange({ tentFoodPerDay: v })} />
         </div>
-      </SectionCard>
-
-      <SectionCard icon={<Coins className="w-4 h-4 text-primary" />} title="Extra Kosten" index={3}>
         <EuroInput label="Extra brandstof per nacht:" value={inputs.extraFuelPerNight} example={!editedFields.includes("extraFuelPerNight")}  onChange={(v) => onChange({ extraFuelPerNight: v })}
           tooltip="Gemiddeld 10-15% extra brandstofverbruik door daktent" />
         <EuroInput label="Parkeergeld hotels/dag:" value={inputs.hotelParkingPerDay} example={!editedFields.includes("hotelParkingPerDay")}  onChange={(v) => onChange({ hotelParkingPerDay: v })} />
         <EuroInput label="Toeristenbelasting/nacht:" value={inputs.touristTaxPerNight} example={!editedFields.includes("touristTaxPerNight")}  onChange={(v) => onChange({ touristTaxPerNight: v })} />
-      </SectionCard>
+      </MoreBlock>
 
-      <SectionCard icon={<Truck className="w-4 h-4 text-primary" />} title="Camper Huur Kosten" index={4} accentColor="bg-accent/40">
+      <MoreBlock title="Camper en caravan" hint="Alleen voor de tabbladen camper en caravan">
+        <h4 className="text-sm font-semibold text-foreground pt-2">Camper huren</h4>
         <p className="text-xs text-muted-foreground -mt-2">Gebruikt in de vergelijking "Daktent vs Camper Huur"</p>
         <EuroInput label="Camper huurprijs per dag:" value={inputs.camperHuurPerDay} example={!editedFields.includes("camperHuurPerDay")}  onChange={(v) => onChange({ camperHuurPerDay: v })} />
         <EuroInput label="Verzekering per dag:" value={inputs.camperInsurancePerDay} example={!editedFields.includes("camperInsurancePerDay")}  onChange={(v) => onChange({ camperInsurancePerDay: v })} />
         <EuroInput label="Brandstof camper per dag:" value={inputs.camperFuelPerDay} example={!editedFields.includes("camperFuelPerDay")}  onChange={(v) => onChange({ camperFuelPerDay: v })} />
         <EuroInput label="Eten per dag (camper):" value={inputs.camperFoodPerDay} example={!editedFields.includes("camperFoodPerDay")}  onChange={(v) => onChange({ camperFoodPerDay: v })} />
-      </SectionCard>
-
-      <SectionCard icon={<Home className="w-4 h-4 text-primary" />} title="Caravan Kosten" index={5} accentColor="bg-warning/40">
+        <h4 className="text-sm font-semibold text-foreground pt-2">Caravan kopen</h4>
         <p className="text-xs text-muted-foreground -mt-2">Gebruikt in de vergelijking "Daktent vs Caravan Kopen"</p>
         <EuroInput label="Aanschafprijs caravan:" value={inputs.caravanPrice} example={!editedFields.includes("caravanPrice")}  onChange={(v) => onChange({ caravanPrice: v })} />
         <div className="grid grid-cols-2 gap-3">
@@ -246,7 +257,7 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
           <EuroInput label="Eten/dag:" value={inputs.caravanFoodPerDay} example={!editedFields.includes("caravanFoodPerDay")}  onChange={(v) => onChange({ caravanFoodPerDay: v })} />
           <EuroInput label="Brandstof/nacht:" value={inputs.caravanFuelPerNight} example={!editedFields.includes("caravanFuelPerNight")}  onChange={(v) => onChange({ caravanFuelPerNight: v })} />
         </div>
-      </SectionCard>
+      </MoreBlock>
     </div>
   );
 }

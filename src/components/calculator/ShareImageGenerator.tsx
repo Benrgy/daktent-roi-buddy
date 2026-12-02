@@ -61,14 +61,14 @@ function generateShareImage(results: CalculatorResults, inputs: CalculatorInputs
     ctx.fillText("🏕️", w / 2, cardY + 90);
 
     // Title
-    ctx.font = "bold 36px 'DM Sans', sans-serif";
+    ctx.font = "bold 36px 'Instrument Sans', sans-serif";
     ctx.fillStyle = "#1a3a25";
     ctx.fillText("Mijn Daktent Besparing", w / 2, cardY + 150);
 
     // Big number
     const savings = results.totalSavings;
     const isPositive = savings > 0;
-    ctx.font = "900 80px 'DM Sans', sans-serif";
+    ctx.font = "900 80px 'Instrument Sans', sans-serif";
     ctx.fillStyle = isPositive ? "#1a5c3a" : "#b33a2a";
     ctx.fillText(
       (isPositive ? "+" : "") + formatEuro(savings),
@@ -77,7 +77,7 @@ function generateShareImage(results: CalculatorResults, inputs: CalculatorInputs
     );
 
     // Subtitle
-    ctx.font = "500 24px 'DM Sans', sans-serif";
+    ctx.font = "500 24px 'Instrument Sans', sans-serif";
     ctx.fillStyle = "#666";
     ctx.fillText(
       `in ${inputs.years} jaar · ${inputs.nightsPerYear} nachten/jaar`,
@@ -99,26 +99,26 @@ function generateShareImage(results: CalculatorResults, inputs: CalculatorInputs
     ];
     stats.forEach((stat, i) => {
       const x = cardX + (cardW / stats.length) * (i + 0.5);
-      ctx.font = "bold 32px 'DM Sans', sans-serif";
+      ctx.font = "bold 32px 'Instrument Sans', sans-serif";
       ctx.fillStyle = "#1a3a25";
       ctx.fillText(stat.value, x, cardY + 440);
-      ctx.font = "400 18px 'DM Sans', sans-serif";
+      ctx.font = "400 18px 'Instrument Sans', sans-serif";
       ctx.fillStyle = "#888";
       ctx.fillText(stat.label, x, cardY + 470);
     });
 
     // CTA
-    ctx.font = "600 22px 'DM Sans', sans-serif";
+    ctx.font = "600 22px 'Instrument Sans', sans-serif";
     ctx.fillStyle = "#c67a1a";
     ctx.fillText("Bereken jouw besparing →", w / 2, cardY + 560);
 
     // Bottom branding
-    ctx.font = "500 18px 'DM Sans', sans-serif";
+    ctx.font = "500 18px 'Instrument Sans', sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.8)";
     ctx.fillText("Daktent ROI Calculator", w / 2, h - 60);
 
     // Top badge
-    ctx.font = "bold 16px 'DM Sans', sans-serif";
+    ctx.font = "bold 16px 'Instrument Sans', sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.9)";
     ctx.fillText("🏕️ DAKTENT ROI CALCULATOR", w / 2, 100);
 

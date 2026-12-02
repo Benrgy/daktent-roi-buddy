@@ -35,7 +35,7 @@ export function CostChart({ yearlyBreakdown, altLabel = "Hotel" }: CostChartProp
                 border: "1px solid hsl(33 18% 85%)",
                 boxShadow: "0 4px 12px rgba(60,45,30,0.08)",
                 fontSize: "13px",
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "'Instrument Sans', sans-serif",
                 backgroundColor: "hsl(38 30% 98%)",
               }}
             />

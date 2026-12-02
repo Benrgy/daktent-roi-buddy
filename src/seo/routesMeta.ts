@@ -22,7 +22,7 @@ export const routesMeta: RouteMeta[] = [
     title: "Daktent ROI Calculator | Verdient Een Daktent Zich Terug?",
     description: "Bereken in 30 seconden of een daktent financieel slim is. Vergelijk kosten met hotels, Airbnb's, campers en caravans. Gratis, geen account nodig.",
     canonical: `${SITE_URL}/`,
-    h1: "Verdient Een Daktent Zich Terug?",
+    h1: "Verdient een daktent zich terug?",
     summary: "Ontdek in 30 seconden of een daktent financieel slim is. Vergelijk met hotels, Airbnb's, campers en caravans.",
   },
   {

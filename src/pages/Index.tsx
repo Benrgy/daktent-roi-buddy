@@ -1,33 +1,63 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { trackPeterPenthouseClick } from "@/lib/analytics";
 import { CalculatorInputs, defaultInputs, presets, calculate } from "@/lib/calculator";
-import { PresetButtons } from "@/components/calculator/PresetButtons";
 import { InputSection } from "@/components/calculator/InputSection";
 import { ResultsSection } from "@/components/calculator/ResultsSection";
 import { ShareModal } from "@/components/calculator/ShareModal";
-import { WhyRooftopTent } from "@/components/calculator/WhyRooftopTent";
-import { PeterPenthouseSpotlight } from "@/components/calculator/PeterPenthouseSpotlight";
-import { Testimonials } from "@/components/calculator/Testimonials";
-import { ChevronDown, MapPin, Star, Shield } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import heroBg from "@/assets/hero-bg.jpg";
-import logoImg from "/logo-64.png";
-import presetWeekend from "@/assets/preset-weekend.jpg";
-import presetFamily from "@/assets/preset-family.jpg";
-import presetRoadtrip from "@/assets/preset-roadtrip.jpg";
-import presetFirsttime from "@/assets/preset-firsttime.jpg";
+import { ArrowDown, ArrowRight, Clock, FileText, Home, ListChecks, Mountain, ShieldCheck } from "lucide-react";
+import heroImg from "@/assets/home-hero.webp";
+import wakkerImg from "@/assets/home-wakker.webp";
+import ppImg from "@/assets/home-peter-penthouse.webp";
+import proberenImg from "@/assets/reiziger-proberen.webp";
+import weekendImg from "@/assets/reiziger-weekend.webp";
+import gezinImg from "@/assets/reiziger-gezin.webp";
+import roadtripImg from "@/assets/reiziger-roadtrip.webp";
 import { useRouteSeo } from "@/seo/useRouteSeo";
 
-const presetBackgrounds: Record<string, string> = {
-  weekend: presetWeekend,
-  family: presetFamily,
-  roadtrip: presetRoadtrip,
-  firsttime: presetFirsttime,
-};
+const PP_URL = "https://www.peter-penthouse.com/?ref=calculator";
+
+const euro = (n: number) =>
+  new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+
+const travellers = [
+  { key: "firsttime", title: "Eerst eens proberen", text: "Een paar keer per jaar weg", img: proberenImg, alt: "Twee vriendinnen lachend in de open achterbak van een auto" },
+  { key: "weekend", title: "Weekendjes weg", text: "Vaak er even tussenuit", img: weekendImg, alt: "Vrienden rond een kampvuur naast een auto met daktent bij schemer" },
+  { key: "family", title: "Met het gezin", text: "Samen op vakantie", img: gezinImg, alt: "Twee lachende meisjes voor een tent in het bos" },
+  { key: "roadtrip", title: "Roadtrip-fanaat", text: "Wekenlang onderweg", img: roadtripImg, alt: "Man zet een daktent op een terreinwagen op in de heuvels" },
+];
+
+const guides = [
+  { href: "/daktent-vs-hotel", kind: "Vergelijking", title: "Daktent of hotel", text: "Wat kost een nacht echt, met eten en parkeren?" },
+  { href: "/daktent-vs-camper", kind: "Vergelijking", title: "Daktent of camper", text: "Kopen tegenover huren, per reis gerekend." },
+  { href: "/daktent-huren-of-kopen", kind: "Rekenhulp", title: "Huren of kopen", text: "Vanaf hoeveel nachten wordt kopen goedkoper?" },
+  { href: "/tweedehands-daktent", kind: "Rekenhulp", title: "Tweedehands of nieuw", text: "Restwaarde en reparaties meegerekend." },
+  { href: "/peter-penthouse-daktent", kind: "Product", title: "Peter Penthouse", text: "Prijs, specificaties en kosten per nacht." },
+];
+
+// Letterlijke fragmenten uit openbare reviews; volledige citaten en bronnen staan in Testimonials.tsx.
+const quotes = [
+  { text: "Het opzetten en afbreken duurt slechts 30 seconden tot een minuut. De daktent maakt spontaan reizen mogelijk.", who: "Jong stel, iKamper Skycamp", source: "campwerk.nl", url: "https://www.campwerk.nl/ervaring-rapport-maand-beloningen-dak-tent/" },
+  { text: "Fantastische rondreis in Schotland gemaakt afgelopen zomer. De daktent was snel opgezet en handig in formaat mee te nemen op de auto.", who: "Marijke Broersma, Jimba Jimba", source: "daktent.nl", url: "https://daktent.nl/over-ons/reviews/" },
+  { text: "Eerste ervaring met een daktent, snel en eenvoudig op te zetten en matras ligt heerlijk.", who: "Hans Maathuis, gezin met kinderen", source: "daktent.nl", url: "https://daktent.nl/over-ons/reviews/" },
+];
+
+function Logo() {
+  return (
+    <a href="/" className="flex items-center gap-2.5">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1E6A4C" />
+        <path d="M6 20h20M9 20l7-9 7 9" fill="none" stroke="#F4F5F1" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M7 24h18" stroke="#E59A2F" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+      <span className="font-display text-lg font-bold text-[#F4F5F1]">
+        Daktent<span className="text-[#8FC6A9]">ROI</span>
+      </span>
+    </a>
+  );
+}
 
 export default function Index() {
   const seo = useRouteSeo("/");
-  const [scrolled, setScrolled] = useState(false);
   const [inputs, setInputs] = useState<CalculatorInputs>(() => {
     const saved = localStorage.getItem("daktent-calc-inputs");
     return saved ? { ...defaultInputs, ...JSON.parse(saved) } : defaultInputs;
@@ -36,7 +66,9 @@ export default function Index() {
   const [hasInteracted, setHasInteracted] = useState(() => localStorage.getItem("daktent-calc-interacted") === "true");
   const [activePreset, setActivePreset] = useState<string | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   const results = useMemo(() => calculate(inputs), [inputs]);
 
@@ -46,11 +78,20 @@ export default function Index() {
     localStorage.setItem("daktent-calc-interacted", String(hasInteracted));
   }, [inputs, editedFields, hasInteracted]);
 
+  // Mobiele besparingsbalk: alleen zichtbaar na de hero en zolang de uitkomst zelf niet in beeld is.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const vis = { hero: true, result: false };
+    const update = () => setShowBar(!vis.hero && !vis.result);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === heroRef.current) vis.hero = e.isIntersecting;
+        if (e.target === resultRef.current) vis.result = e.isIntersecting;
+      }
+      update();
+    });
+    if (heroRef.current) io.observe(heroRef.current);
+    if (resultRef.current) io.observe(resultRef.current);
+    return () => io.disconnect();
   }, []);
 
   const handleChange = (updates: Partial<CalculatorInputs>) => {
@@ -58,7 +99,6 @@ export default function Index() {
     setEditedFields(prev => [...new Set([...prev, ...Object.keys(updates)])]);
     setInputs((prev) => ({ ...prev, ...updates }));
     setActivePreset(null);
-    setShowResults(true);
   };
 
   const handlePreset = (key: string) => {
@@ -66,279 +106,234 @@ export default function Index() {
     setEditedFields(prev => [...new Set([...prev, ...Object.keys(presets[key].values)])]);
     setActivePreset(key);
     setInputs((prev) => ({ ...prev, ...presets[key].values }));
-    setShowResults(true);
   };
 
+  const savings = results.totalSavings;
+
   return (
-    <div className="min-h-screen bg-background">
-      {/* Sticky Navigation */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-background sm:bg-background/95 backdrop-blur-lg shadow-md border-b border-border/50"
-            : "bg-background sm:bg-transparent"
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2">
-            <img src={logoImg} alt="Daktent ROI Calculator logo" width={28} height={28} className="w-7 h-7" />
-            <span className={`font-bold text-sm transition-colors duration-300 ${scrolled ? "text-foreground" : "text-foreground sm:text-primary-foreground"}`}>
-              Daktent ROI Calculator
-            </span>
-          </a>
-          <div className="flex items-center gap-1 md:gap-4">
-            {[
-              { href: "#calculator", label: "Calculator" },
-              { href: "#waarom", label: "Waarom" },
-              { href: "#testimonials", label: "Ervaringen" },
-            ].map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`hidden sm:inline-block px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-300 ${
-                  scrolled
-                    ? "text-muted-foreground hover:text-foreground hover:bg-muted"
-                    : "text-white/70 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#calculator"
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                scrolled
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : "bg-primary text-primary-foreground hover:bg-primary/90 sm:bg-white/15 sm:text-white sm:hover:bg-white/25 backdrop-blur-sm"
-              }`}
-            >
-              Start Berekening
+    <div className="min-h-screen bg-background text-foreground">
+      {/* HEADER + HERO */}
+      <header ref={heroRef} className="bg-[#13221C] text-[#F4F5F1] relative overflow-hidden">
+        <svg aria-hidden="true" className="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 640">
+          {[0, 1, 2, 3, 4, 5].map(i => (
+            <path key={i} d={`M0 ${380 + i * 40} C 300 ${300 + i * 40}, 520 ${460 + i * 40}, 820 ${370 + i * 40} S 1260 ${300 + i * 40}, 1440 ${360 + i * 40}`} fill="none" stroke="#8FC6A9" strokeWidth="1.5" />
+          ))}
+        </svg>
+        <nav className="relative max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+          <Logo />
+          <div className="flex items-center gap-1 sm:gap-6 text-sm">
+            <a href="#calculator" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Calculator</a>
+            <a href="#verder" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Vergelijkingen</a>
+            <a href="#werkwijze" className="hidden sm:inline text-[#C9D5CE] hover:text-white">Werkwijze</a>
+            <a href="#calculator" className="sm:hidden px-3 py-2 rounded-lg bg-white/10 font-semibold">Reken uit</a>
+          </div>
+        </nav>
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-10 md:pt-12 md:pb-16 grid md:grid-cols-[1.05fr_1fr] gap-8 md:gap-12 items-center">
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[#8FC6A9] mb-4">Onafhankelijke rekenhulp · gratis · zonder account</p>
+            <h1 className="font-display text-[40px] leading-[1.04] md:text-[60px] font-extrabold">{seo.h1}</h1>
+            <p className="mt-4 mb-7 text-lg md:text-[19px] leading-relaxed text-[#C9D5CE] max-w-[540px]">
+              Meer weekenden weg, minder hotelrekeningen. Vul drie dingen in en zie meteen wat jij bespaart tegenover een hotel, camper of caravan.
+            </p>
+            <a href="#calculator" className="inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-xl bg-[#E59A2F] text-[#13221C] font-bold hover:bg-[#f0a843] transition-colors">
+              Reken het uit <ArrowDown className="w-[18px] h-[18px]" />
             </a>
           </div>
-        </div>
-      </nav>
-
-      {/* Hero with background image */}
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={heroBg}
-            {...{ fetchpriority: "high" }}
-            alt="Daktent bij zonsondergang in de bergen"
-            className="w-full h-full object-cover"
-            width={1920}
-            height={800}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-[hsl(155_45%_10%/0.85)]" />
-        </div>
-
-        <div className="relative z-10 py-16 md:py-24 px-4">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-
-
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight">
-              {seo.h1.split(" Zich ")[0]}<br />
-              <span className="text-gradient">Zich {seo.h1.split(" Zich ")[1]}</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
-              Ontdek in 30 seconden of een daktent financieel slim is.
-              Vergelijk met hotels, Airbnb's, campers en caravans.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href="#calculator"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/25"
-              >
-                Start Berekening
-                <ChevronDown className="w-5 h-5" />
-              </a>
-              <div className="flex items-center gap-4 text-white/60 text-sm">
-                <span className="flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-current text-primary" /> Gratis</span>
-                <span className="flex items-center gap-1"><Shield className="w-3.5 h-3.5" /> Geen account nodig</span>
-              </div>
+          <div className="relative">
+            <img
+              src={heroImg}
+              {...{ fetchpriority: "high" }}
+              alt="Auto met opengeklapte Peter Penthouse daktent tussen de dennen in de avondzon"
+              width={1200}
+              height={675}
+              className="w-full h-[240px] md:h-[420px] object-cover rounded-2xl"
+            />
+            <div className="absolute left-3 md:-left-5 bottom-3 md:bottom-7 bg-white text-[#13221C] rounded-xl px-4 py-3 shadow-xl flex items-center gap-3">
+              <Mountain className="w-6 h-6 text-primary" aria-hidden="true" />
+              <span className="flex flex-col">
+                <span className="text-xs text-muted-foreground tabular-nums">Bij {inputs.nightsPerYear} nachten per jaar, {inputs.years} jaar</span>
+                <span className="font-display text-lg font-extrabold tabular-nums">
+                  {savings >= 0 ? `${euro(savings)} bespaard` : `${euro(-savings)} duurder`}
+                </span>
+              </span>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Trust bar */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="bg-card border-b border-border"
-      >
-        <div className="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-6 md:gap-10 text-sm text-muted-foreground">
-          <span className="flex items-center gap-2">🏕️ <strong className="text-foreground">3 scenario's</strong> vergelijken</span>
-          <span className="flex items-center gap-2">📊 <strong className="text-foreground">Visuele</strong> grafieken</span>
-          <span className="flex items-center gap-2">⚡ <strong className="text-foreground">30 sec</strong> resultaat</span>
-        </div>
-      </motion.div>
-
-      {/* Calculator */}
-      {/* Ambient preset background */}
-      <AnimatePresence>
-        {activePreset && (
-          <motion.div
-            key={activePreset}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-            className="fixed inset-0 z-0 pointer-events-none"
-          >
-            <img
-              src={presetBackgrounds[activePreset]}
-              alt=""
-              className="w-full h-full object-cover opacity-[0.04]"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <main id="calculator" className="relative z-10 max-w-6xl mx-auto px-4 py-10 md:py-14 scroll-mt-16">
-        <p className="mb-6 text-center text-sm text-muted-foreground">
-          Gratis · zonder account · rekent alleen met jouw eigen invoer
-        </p>
-
-        {/* Presets */}
-        <div className="mb-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2"
-          >
-            Bereken jouw besparing
-          </motion.h2>
-          <p className="text-muted-foreground mb-5">Kies een profiel of pas de waarden handmatig aan.</p>
-          <PresetButtons onSelect={handlePreset} activePreset={activePreset} />
-          
-          {/* Active preset banner */}
-          <AnimatePresence>
-            {activePreset && presets[activePreset] && (
-              <motion.div
-                initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                animate={{ opacity: 1, height: "auto", marginTop: 12 }}
-                exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                className="overflow-hidden"
+      {/* CALCULATOR */}
+      <main id="calculator" className="max-w-6xl mx-auto px-4 sm:px-8 pt-10 md:pt-14 scroll-mt-4">
+        <h2 className="font-display text-[26px] md:text-[32px] font-bold">Welke reiziger ben jij?</h2>
+        <p className="mt-1 mb-5 text-muted-foreground">Kies wat het meest op jou lijkt. De calculator vult zich dan alvast in.</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+          {travellers.map((t) => {
+            const on = activePreset === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => handlePreset(t.key)}
+                className={`flex flex-col text-left overflow-hidden rounded-2xl bg-card transition-shadow ${on ? "border-2 border-primary shadow-[0_14px_30px_-18px_rgba(30,106,76,0.7)]" : "border border-border hover:shadow-md"}`}
               >
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/8 border border-primary/15">
-                  <span className="text-2xl">{presets[activePreset].emoji}</span>
-                  <div>
-                    <p className="text-sm font-bold text-foreground">
-                      {presets[activePreset].label} profiel geladen
-                    </p>
-                    <p className="text-xs text-muted-foreground">{presets[activePreset].desc} — pas hieronder aan naar wens</p>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <img src={t.img} alt={t.alt} loading="lazy" width={640} height={426} className="w-full h-[110px] sm:h-[160px] lg:h-[220px] object-cover" />
+                <span className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-3 p-3 lg:p-4">
+                  <span className="flex flex-col">
+                    <span className="font-display text-[15px] lg:text-lg font-bold leading-tight">{t.title}</span>
+                    <span className="hidden sm:block text-sm text-muted-foreground">{t.text}</span>
+                  </span>
+                  <span className="text-xs lg:text-sm font-bold text-primary whitespace-nowrap tabular-nums">{presets[t.key].values.nightsPerYear} nachten</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-8">
           <div className="lg:col-span-2">
             <InputSection inputs={inputs} onChange={handleChange} editedFields={editedFields} />
           </div>
-          <div className="lg:col-span-3 lg:sticky lg:top-8 lg:self-start">
+          <div id="resultaat" ref={resultRef} className="lg:col-span-3 lg:sticky lg:top-6 lg:self-start scroll-mt-4">
             <ResultsSection results={results} inputs={inputs} isExample={!hasInteracted} onChoose={() => setHasInteracted(true)} onShare={() => setShareOpen(true)} />
           </div>
         </div>
       </main>
 
-      {/* Peter Penthouse Spotlight */}
-      <PeterPenthouseSpotlight />
-
-      {/* Why rooftop tent */}
-      <WhyRooftopTent />
-
-      {/* Testimonials */}
-      <Testimonials />
-
-      {/* Vergelijkingsartikelen */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="bg-muted/30 py-12 px-4"
-      >
-        <div className="max-w-5xl mx-auto">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground text-center mb-2">📖 Lees Onze Vergelijkingen</h2>
-          <p className="text-muted-foreground text-center mb-8">Ontdek welke overnachtingsoptie het beste bij jou past.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
-            <a href="/daktent-vs-hotel" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
-              <span className="text-3xl mb-3 block">🏨</span>
-              <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Daktent vs Hotel</h3>
-              <p className="text-sm text-muted-foreground mt-1">Is een daktent écht goedkoper dan een hotel? Eerlijke vergelijking.</p>
-              <span className="text-sm font-semibold text-primary mt-3 inline-block">Lees meer →</span>
-            </a>
-            <a href="/daktent-vs-camper" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
-              <span className="text-3xl mb-3 block">🚐</span>
-              <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Daktent vs Camper</h3>
-              <p className="text-sm text-muted-foreground mt-1">Koop je een daktent of huur je een camper? Kosten & gemak vergeleken.</p>
-              <span className="text-sm font-semibold text-primary mt-3 inline-block">Lees meer →</span>
-            </a>
-            <a href="/peter-penthouse-daktent" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
-              <span className="text-3xl mb-3 block">⭐</span>
-              <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Peter Penthouse daktent</h3>
-              <p className="text-sm text-muted-foreground mt-1">Prijs, specificaties, huren of kopen en wat hij per nacht kost.</p>
-              <span className="text-sm font-semibold text-primary mt-3 inline-block">Lees meer →</span>
-            </a>
-            <a href="/daktent-huren-of-kopen" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
-              <span className="text-3xl mb-3 block">🏕️</span>
-              <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Daktent huren of kopen?</h3>
-              <p className="text-sm text-muted-foreground mt-1">Reken met jouw eigen kosten uit wanneer kopen goedkoper is.</p>
-              <span className="text-sm font-semibold text-primary mt-3 inline-block">Naar de rekenhulp →</span>
-            </a>
-            <a href="/tweedehands-daktent" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
-              <span className="text-3xl mb-3 block">♻️</span>
-              <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Tweedehands daktent</h3>
-              <p className="text-sm text-muted-foreground mt-1">Is een gebruikte daktent goedkoper per nacht? Reken het uit.</p>
-              <span className="text-sm font-semibold text-primary mt-3 inline-block">Naar de rekenhulp →</span>
-            </a>
+      {/* WAAROM */}
+      <section id="waarom" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-24">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <img src={wakkerImg} alt="Uitzicht vanuit het bed van een daktent op een weiland bij zonsopkomst" loading="lazy" width={1000} height={562} className="w-full h-[240px] md:h-[460px] object-cover rounded-2xl" />
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.12em] uppercase text-primary mb-2">Waarom een daktent</p>
+            <h2 className="font-display text-[32px] md:text-[44px] leading-[1.05] font-extrabold mb-6">Wakker worden waar het mooi is.</h2>
+            <ul className="space-y-5">
+              {[
+                { icon: Mountain, title: "Geen check-in, geen vaste plek", text: "Rijd door tot je een plek vindt die je bevalt, en blijf zolang je wilt." },
+                { icon: Clock, title: "Snel staan, snel weer weg", text: "Gebruikers schrijven dat opzetten en inklappen een paar minuten kost." },
+                { icon: Home, title: "Hoog en droog slapen", text: "Een vast matras boven de grond, ook na een regenachtige dag." },
+              ].map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex gap-3.5">
+                  <Icon className="w-6 h-6 text-primary flex-none mt-0.5" aria-hidden="true" />
+                  <span><strong className="block text-[17px]">{title}</strong><span className="text-muted-foreground leading-relaxed">{text}</span></span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Footer */}
-      <motion.footer
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="border-t border-border bg-card py-10 px-4"
-      >
-        <div className="max-w-5xl mx-auto text-center space-y-4">
-          <p className="text-xs text-muted-foreground">Peter Penthouse staat op deze site uitgelicht. Links naar peter-penthouse.com bevatten een verwijzingscode.</p>
-          <a
-            href="https://www.peter-penthouse.com/?ref=calculator"
-            target="_blank" rel="noopener noreferrer"
-            onClick={() => trackPeterPenthouseClick('footer_cta')}
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-bold text-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
-          >
-            ⭐ Bekijk Peter Penthouse Daktenten →
-          </a>
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-            Combineer het gemak van een auto met het comfort van een camper. Compleet pakket vanaf €1.800.
-          </p>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-muted-foreground mt-2">
-            <span>☀️ 60W zonnepaneel</span>
-            <span>🛏️ Premium matras</span>
-            <span>📦 Alles inbegrepen</span>
-            <span>🔧 Geen hydrauliek</span>
+      {/* WERKWIJZE */}
+      <section id="werkwijze" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-20 scroll-mt-4">
+        <div className="grid sm:grid-cols-3 gap-6">
+          {[
+            { icon: ListChecks, title: "Rekent alleen met jouw invoer", text: "Voorbeeldbedragen zijn gemarkeerd. Er zitten geen verzonnen gemiddelden in de uitkomst." },
+            { icon: FileText, title: "Bronnen bij elke vergelijking", text: "Prijzen en controlepunten in de artikelen linken naar de oorspronkelijke bron." },
+            { icon: ShieldCheck, title: "Uitgelichte merken staan apart", text: "Een uitgelicht product heeft geen invloed op de berekening." },
+          ].map(({ icon: Icon, title, text }) => (
+            <div key={title} className="border-t-2 border-foreground pt-4">
+              <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
+              <h3 className="mt-3 mb-1.5 text-lg font-semibold">{title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* VERDER REKENEN */}
+      <section id="verder" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-20 scroll-mt-4">
+        <h2 className="font-display text-[26px] md:text-[32px] font-bold mb-5">Verder rekenen</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
+          {guides.map((g) => (
+            <a key={g.href} href={g.href} className="group flex sm:flex-col items-center sm:items-start justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 hover:border-primary/40 hover:shadow-md transition-all">
+              <span>
+                <span className="hidden sm:block text-xs font-semibold tracking-[0.1em] uppercase text-primary mb-2">{g.kind}</span>
+                <span className="block font-display text-lg font-bold leading-tight">{g.title}</span>
+                <span className="block text-sm text-muted-foreground mt-1">{g.text}</span>
+              </span>
+              <span className="flex-none text-sm font-semibold text-primary inline-flex items-center gap-1 sm:mt-4">
+                <span className="hidden sm:inline">Bekijken</span> <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* UITGELICHT */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-20">
+        <div className="grid md:grid-cols-[1fr_1.2fr] bg-card border border-border rounded-2xl overflow-hidden">
+          <img src={ppImg} alt="Peter Penthouse daktent opengeklapt op een stationwagen in het gras" loading="lazy" width={900} height={506} className="w-full h-[200px] md:h-full md:min-h-[300px] object-cover" />
+          <div className="p-5 md:p-8">
+            <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#8A5A12] mb-2">Uitgelicht · bevat verwijzingslink</p>
+            <h2 className="font-display text-2xl md:text-[28px] font-bold mb-2">Peter Penthouse daktent</h2>
+            <p className="text-[#3D4A43] leading-relaxed mb-5">Compleet pakket met zonnepaneel, powerbank en 6 cm matras. € 1.800 bij ophalen in Soerendonk, € 1.950 bezorgd in Nederland en België.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={PP_URL} target="_blank" rel="noopener sponsored" onClick={() => trackPeterPenthouseClick("home_uitgelicht")} className="inline-flex items-center min-h-[48px] px-5 rounded-xl bg-[#13221C] text-white font-semibold hover:bg-[#22382f]">
+                Bekijk bij Peter Penthouse
+              </a>
+              <a href="/peter-penthouse-daktent" className="font-semibold text-primary underline underline-offset-4">Specificaties en kosten per nacht</a>
+            </div>
+            <p className="mt-4 text-[13px] text-muted-foreground">Links naar peter-penthouse.com bevatten een verwijzingscode. Dit heeft geen invloed op de calculator.</p>
           </div>
-          <p className="text-xs text-muted-foreground max-w-md mx-auto mt-4">
-            Deze calculator geeft een indicatie op basis van jouw invoer. Werkelijke kosten kunnen afwijken afhankelijk van bestemming en seizoen.
+        </div>
+      </section>
+
+      {/* ERVARINGEN */}
+      <section id="ervaringen" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-20">
+        <h2 className="font-display text-[26px] md:text-[32px] font-bold">Wat daktent-gebruikers elders schrijven</h2>
+        <p className="mt-1 mb-5 text-muted-foreground">Citaten uit openbare reviews over verschillende merken. Geen klanten van deze site.</p>
+        <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2">
+          {quotes.map((q) => (
+            <figure key={q.who} className="snap-start min-w-[82%] md:min-w-0 m-0 p-5 md:p-6 bg-card border border-border rounded-2xl flex flex-col gap-4">
+              <blockquote className="m-0 leading-relaxed">“{q.text}”</blockquote>
+              <figcaption className="mt-auto text-sm text-muted-foreground">
+                {q.who} · <a href={q.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{q.source}</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="mt-20 md:mt-24 bg-[#13221C] text-[#C9D5CE] pt-12 pb-24 lg:pb-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <Logo />
+              <p className="mt-3 text-sm leading-relaxed max-w-xs">Onafhankelijke rekenhulp voor wie twijfelt over een daktent. De uitkomst is een indicatie op basis van jouw invoer.</p>
+            </div>
+            <nav aria-label="Rekenhulpen" className="flex flex-col gap-2.5 text-sm">
+              <span className="text-[#F4F5F1] font-semibold">Rekenhulpen</span>
+              <a href="#calculator" className="hover:text-white">Daktent ROI-calculator</a>
+              <a href="/daktent-huren-of-kopen" className="hover:text-white">Huren of kopen</a>
+              <a href="/tweedehands-daktent" className="hover:text-white">Tweedehands of nieuw</a>
+            </nav>
+            <nav aria-label="Vergelijkingen" className="flex flex-col gap-2.5 text-sm">
+              <span className="text-[#F4F5F1] font-semibold">Vergelijkingen</span>
+              <a href="/daktent-vs-hotel" className="hover:text-white">Daktent vs hotel</a>
+              <a href="/daktent-vs-camper" className="hover:text-white">Daktent vs camper</a>
+              <a href="/peter-penthouse-daktent" className="hover:text-white">Peter Penthouse</a>
+            </nav>
+          </div>
+          <p className="mt-10 pt-5 border-t border-[#2B3D35] text-[13px] leading-relaxed">
+            © 2026 Daktent ROI Calculator · Werkelijke kosten kunnen afwijken per bestemming en seizoen.<br />
+            <span className="opacity-80">Foto’s: Peter Penthouse · Unsplash: Jorge Saavedra, Chris Cordes, Colin + Meg, Logan Weaver.</span>
           </p>
         </div>
-      </motion.footer>
+      </footer>
 
-      {/* Modals */}
+      {/* MOBIELE BESPARINGSBALK */}
+      <div
+        className={`lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-[#13221C] text-[#F4F5F1] px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(19,34,28,0.25)] transition-transform duration-300 ${showBar ? "translate-y-0" : "translate-y-full"}`}
+        aria-hidden={!showBar}
+      >
+        <span className="flex flex-col">
+          <span className="text-xs text-[#8FC6A9]">Jouw besparing in {inputs.years} jaar</span>
+          <span className="font-display text-[22px] font-extrabold tabular-nums">{euro(savings)}</span>
+        </span>
+        <a href="#resultaat" tabIndex={showBar ? 0 : -1} className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-primary text-white text-sm font-semibold">Naar de uitkomst</a>
+      </div>
+
       <ShareModal isOpen={shareOpen} onClose={() => setShareOpen(false)} results={results} inputs={inputs} />
     </div>
   );

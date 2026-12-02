@@ -9,30 +9,30 @@ html {
 @layer base {
   :root {
     /* Warm stone/sand background */
-    --background: 35 25% 95%;
-    --foreground: 25 20% 15%;
+    --background: 75 17% 95%;
+    --foreground: 156 28% 10%;
 
     /* Warm off-white cards */
-    --card: 38 30% 98%;
-    --card-foreground: 25 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 156 28% 10%;
 
-    --popover: 38 30% 98%;
-    --popover-foreground: 25 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 156 28% 10%;
 
     /* Forest green primary */
-    --primary: 155 45% 28%;
+    --primary: 156 56% 27%;
     --primary-foreground: 45 40% 96%;
 
     /* Warm sand secondary */
-    --secondary: 35 20% 90%;
-    --secondary-foreground: 25 20% 15%;
+    --secondary: 108 11% 91%;
+    --secondary-foreground: 156 28% 10%;
 
     /* Stone muted */
-    --muted: 33 15% 90%;
-    --muted-foreground: 25 10% 45%;
+    --muted: 108 11% 91%;
+    --muted-foreground: 148 7% 36%;
 
     /* Warm amber accent */
-    --accent: 32 80% 48%;
+    --accent: 35 78% 54%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 4 72% 46%;
@@ -53,9 +53,9 @@ html {
     --danger-light: 4 60% 94%;
 
     /* Natural borders */
-    --border: 33 18% 85%;
-    --input: 33 18% 85%;
-    --ring: 155 45% 28%;
+    --border: 103 10% 87%;
+    --input: 103 10% 87%;
+    --ring: 156 56% 27%;
 
     --radius: 0.75rem;
 
@@ -114,13 +114,14 @@ html {
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Bricolage Grotesque', Georgia, serif;
+    letter-spacing: -0.02em;
   }
 
   .text-gradient {

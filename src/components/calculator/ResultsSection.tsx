@@ -6,7 +6,8 @@ import { SavingsChart } from "./SavingsChart";
 import { ShareImageButton } from "./ShareImageGenerator";
 import { PdfExportButton } from "./PdfExport";
 import { motion } from "framer-motion";
-import { TrendingUp, Share2 } from "lucide-react";
+import { TrendingUp, Share2, ChevronDown } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useAnimatedNumber } from "@/hooks/useAnimatedNumber";
 
 interface ResultsSectionProps {
@@ -205,6 +206,7 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
   };
 
   const data = getScenarioData();
+  const isMobile = useIsMobile();
 
   return (
     <div className="space-y-5">
@@ -239,40 +241,48 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
       
       {activeTab === "hotel" && <SmartInsight results={results} inputs={inputs} />}
 
-      {/* Breakdown */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        <CostBreakdownCard title="Daktent Route" emoji="🏕️" breakdown={data.daktentBreakdown} color="accent" />
-        <CostBreakdownCard title={data.altLabel} emoji={data.altEmoji} breakdown={data.altBreakdown} color="primary" />
-      </motion.div>
+      <details open={!isMobile} className="group rounded-2xl border border-border bg-card/60">
+        <summary className="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4 min-h-[56px] font-semibold [&::-webkit-details-marker]:hidden">
+          Bekijk de berekening en grafieken
+          <ChevronDown className="w-5 h-5 text-muted-foreground transition-transform group-open:rotate-180 flex-none" aria-hidden="true" />
+        </summary>
+        <div className="space-y-5 px-3 pb-3 md:px-4 md:pb-4">
+        {/* Breakdown */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          <CostBreakdownCard title="Daktent Route" emoji="🏕️" breakdown={data.daktentBreakdown} color="accent" />
+          <CostBreakdownCard title={data.altLabel} emoji={data.altEmoji} breakdown={data.altBreakdown} color="primary" />
+        </motion.div>
 
-      {/* Difference callout */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className={`p-4 rounded-xl text-center font-bold text-lg ${data.savings > 0 ? "bg-primary/10 text-primary" : "bg-danger/10 text-danger"}`}
-      >
-        💰 VERSCHIL: {formatEuro(Math.abs(data.savings))} {data.savings > 0 ? "BESPAARD" : "DUURDER"} met daktent
-      </motion.div>
+        {/* Difference callout */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className={`p-4 rounded-xl text-center font-bold text-lg ${data.savings > 0 ? "bg-primary/10 text-primary" : "bg-danger/10 text-danger"}`}
+        >
+          💰 VERSCHIL: {formatEuro(Math.abs(data.savings))} {data.savings > 0 ? "BESPAARD" : "DUURDER"} met daktent
+        </motion.div>
 
-      {/* Chart */}
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="card-elevated p-5">
-        <h4 className="section-header">📊 Visuele Vergelijking</h4>
-        <CostChart yearlyBreakdown={data.yearlyBreakdown} altLabel={activeTab === "hotel" ? "Hotel" : activeTab === "camper" ? "Camper" : "Caravan"} />
-      </motion.div>
+        {/* Chart */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="card-elevated p-5">
+          <h4 className="section-header">📊 Visuele Vergelijking</h4>
+          <CostChart yearlyBreakdown={data.yearlyBreakdown} altLabel={activeTab === "hotel" ? "Hotel" : activeTab === "camper" ? "Camper" : "Caravan"} />
+        </motion.div>
 
-      {/* Savings Line Chart */}
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="card-elevated p-5">
-        <h4 className="section-header">📈 Cumulatieve Besparing</h4>
-        <SavingsChart yearlyBreakdown={data.yearlyBreakdown} />
-      </motion.div>
+        {/* Savings Line Chart */}
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="card-elevated p-5">
+          <h4 className="section-header">📈 Cumulatieve Besparing</h4>
+          <SavingsChart yearlyBreakdown={data.yearlyBreakdown} />
+        </motion.div>
+        </div>
+      </details>
 
       {/* Affiliate CTA */}
       {results.totalSavings > 0 && (
