@@ -6,6 +6,16 @@
 - Keep public route SEO, shared FAQ questions/answers and literal static article excerpts in `src/seo/routesMeta.ts`, consumed by the pages, client SEO hook and build-only Vite static-route plugin; validate route-specific canonical and JSON-LD output so browser and crawler FAQ content agree.
 - Track calculator interaction and edited price fields separately from numerical inputs, so untouched defaults remain identifiable without changing calculation results.
 
+## Bouwen en publiceren (sinds 02-12-2026)
+
+- De site wordt gehost op GitHub Pages (daktentroicalculator.online); elke push naar
+  `main` gaat via `.github/workflows/deploy.yml` live. Niet publiceren via Lovable.
+- Lovable synchroniseert twee kanten op met deze repo en beheert `bun.lock`. De workflow
+  draait `bun install --frozen-lockfile`, `bun run test` en `bun run build`; draai die
+  lokaal vóór elke push. Voeg je een pakket toe, werk dan `bun.lock` bij.
+- Statische routes worden als `slug.html` geschreven (niet `slug/index.html`), zodat
+  GitHub Pages `/slug` zonder 301 naar `/slug/` serveert en de canonical klopt.
+
 ## Rode CI is een blokkade (sinds 02-12-2026)
 
 Aanleiding: op lokaalalgarve faalde de workflow Poort van 26-11 tot 02-12-2026
