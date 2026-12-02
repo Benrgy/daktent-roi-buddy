@@ -41,7 +41,6 @@ function HeroResult({ savings, breakEvenTrips, breakEvenMonths, savingsMultiplie
       className={isPositive ? "card-result p-6 md:p-8" : savings > -500 ? "card-warning p-6 md:p-8" : "card-danger p-6 md:p-8"}
     >
       <div className="text-center space-y-4">
-        <div className="text-4xl">{isPositive ? "🎉" : "⚠️"}</div>
         <div>
           <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Break-even na</p>
           <p className="number-hero text-foreground">
@@ -70,7 +69,7 @@ function HeroResult({ savings, breakEvenTrips, breakEvenMonths, savingsMultiplie
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold"
           >
             <TrendingUp className="w-4 h-4" />
-            Je daktent heeft zichzelf {savingsMultiplier.toFixed(1)}x terugverdiend!
+            Je daktent heeft zichzelf {savingsMultiplier.toFixed(1)}x terugverdiend
           </motion.div>
         )}
       </div>
@@ -85,7 +84,7 @@ function SmartInsight({ results, inputs }: { results: CalculatorResults; inputs:
   if (isPeterPenthouse && results.totalSavings > 0) {
     return (
       <div className="card-elevated p-5 border-l-4 border-l-primary">
-        <p className="text-sm font-semibold text-foreground mb-1">✅ Slimme keuze: Peter Penthouse</p>
+        <p className="text-sm font-semibold text-foreground mb-1">Je rekent met de prijs van de Peter Penthouse</p>
         <p className="text-sm text-muted-foreground mb-2">
           Totale investering terug in {breakEvenYears.toFixed(1)} jaar.
         </p>
@@ -105,10 +104,10 @@ function SmartInsight({ results, inputs }: { results: CalculatorResults; inputs:
   if (breakEvenYears < 2) {
     return (
       <div className="card-elevated p-5 border-l-4 border-l-accent">
-        <p className="text-sm font-semibold text-foreground mb-1">💡 Uitstekende ROI!</p>
+        <p className="text-sm font-semibold text-foreground mb-1">Snel terugverdiend</p>
         <p className="text-sm text-muted-foreground">
           Met {inputs.nightsPerYear} nachten per jaar heb je in {(results.breakEvenMonths).toFixed(0)} maanden je investering terug.
-          Na {inputs.years} jaar bespaar je {formatEuro(results.totalSavings)}!
+          Na {inputs.years} jaar bespaar je {formatEuro(results.totalSavings)}.
         </p>
       </div>
     );
@@ -117,7 +116,7 @@ function SmartInsight({ results, inputs }: { results: CalculatorResults; inputs:
   if (breakEvenYears <= 4) {
     return (
       <div className="card-elevated p-5 border-l-4 border-l-primary">
-        <p className="text-sm font-semibold text-foreground mb-1">✅ Solide investering</p>
+        <p className="text-sm font-semibold text-foreground mb-1">Solide investering</p>
         <p className="text-sm text-muted-foreground">
           Je daktent verdient zichzelf terug in {breakEvenYears.toFixed(1)} jaar.
           Overweeg een voorjaarstrip erbij voor sneller rendement.
@@ -132,7 +131,7 @@ function SmartInsight({ results, inputs }: { results: CalculatorResults; inputs:
 
   return (
     <div className="card-elevated p-5 border-l-4 border-l-warning">
-      <p className="text-sm font-semibold text-foreground mb-1">⚠️ Let op</p>
+      <p className="text-sm font-semibold text-foreground mb-1">Let op</p>
       <p className="text-sm text-muted-foreground">
         Met {inputs.nightsPerYear} nachten per jaar duurt terugverdienen {breakEvenYears.toFixed(1)} jaar.
         Verhoog naar {nightsFor3YearBreakeven > 0 ? nightsFor3YearBreakeven : "meer"} nachten voor break-even in 3 jaar,
@@ -148,7 +147,7 @@ function CostBreakdownCard({ title, emoji, breakdown, color }: {
   return (
     <div className="card-elevated p-5">
       <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-        <span>{emoji}</span> {title}
+        {title}
       </h4>
       <div className="space-y-2">
         {breakdown.items.filter(i => i.amount > 0).map((item) => (
@@ -272,50 +271,32 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
 
         {/* Chart */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="card-elevated p-5">
-          <h4 className="section-header">📊 Visuele Vergelijking</h4>
+          <h4 className="section-header">Kosten per jaar vergeleken</h4>
           <CostChart yearlyBreakdown={data.yearlyBreakdown} altLabel={activeTab === "hotel" ? "Hotel" : activeTab === "camper" ? "Camper" : "Caravan"} />
         </motion.div>
 
         {/* Savings Line Chart */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="card-elevated p-5">
-          <h4 className="section-header">📈 Cumulatieve Besparing</h4>
+          <h4 className="section-header">Opgetelde besparing</h4>
           <SavingsChart yearlyBreakdown={data.yearlyBreakdown} />
         </motion.div>
         </div>
       </details>
 
-      {/* Affiliate CTA */}
+      {/* Uitgelicht: één rustige regel, het uitgebreide blok staat verderop op de pagina */}
       {results.totalSavings > 0 && (
-        <>
-        <p className="text-xs text-muted-foreground">Peter Penthouse staat op deze site uitgelicht. Links naar peter-penthouse.com bevatten een verwijzingscode.</p>
         <a
           href="https://www.peter-penthouse.com/?ref=calculator"
-          target="_blank" rel="noopener noreferrer"
+          target="_blank" rel="noopener sponsored"
           onClick={() => trackPeterPenthouseClick('results_cta')}
-          className="block rounded-2xl p-5 md:p-6 border-2 border-primary/20 hover:border-primary/40 bg-gradient-to-r from-card to-primary/5 transition-all group shadow-sm hover:shadow-md"
+          className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4 hover:border-primary/40 transition-colors group"
         >
-          <div className="flex items-start gap-4">
-            <span className="text-3xl">⭐</span>
-            <div className="flex-1">
-              <p className="text-base font-bold text-foreground group-hover:text-primary transition-colors mb-1">
-                Je bespaart {formatEuro(results.totalSavings)} — investeer het slim
-              </p>
-              <p className="text-sm text-muted-foreground mb-3">
-                Elke nacht zonder daktent kost je {formatEuro(Math.round((results.hotelBreakdown.total - results.daktentBreakdown.total) / (inputs.nightsPerYear * inputs.years)))} extra. 
-                De Peter Penthouse verdient zichzelf terug.
-              </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <span>☀️ 60W zonnepaneel + powerbank</span>
-                <span>🛏️ 6 cm premium matras</span>
-                <span>📦 Compleet pakket, geen upsells</span>
-              </div>
-              <p className="text-sm font-bold text-primary mt-3 group-hover:underline">
-                Bekijk de Peter Penthouse → €1.800 compleet
-              </p>
-            </div>
-          </div>
+          <span>
+            <span className="block text-[11px] font-semibold tracking-[0.1em] uppercase text-[#8A5A12]">Uitgelicht · bevat verwijzingslink</span>
+            <span className="block text-sm font-semibold text-foreground mt-0.5">Peter Penthouse daktent, compleet pakket vanaf € 1.800</span>
+          </span>
+          <span className="flex-none text-sm font-bold text-primary group-hover:underline whitespace-nowrap">Bekijk →</span>
         </a>
-        </>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

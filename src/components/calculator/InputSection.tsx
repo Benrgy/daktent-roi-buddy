@@ -158,7 +158,7 @@ export function InputSection({ inputs, onChange, editedFields = [] }: InputSecti
             onClick={() => onChange({ tentPrice: 1800 })}
             className="preset-btn-highlight mt-2 flex items-center gap-1.5"
           >
-            ⭐ Peter Penthouse €1.800
+            Peter Penthouse €1.800
             <span className="text-[10px] bg-primary-foreground/20 px-1.5 py-0.5 rounded-full">Uitgelicht</span>
           </button>
         </div>

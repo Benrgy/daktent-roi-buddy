@@ -47,7 +47,7 @@ export function CostChart({ yearlyBreakdown, altLabel = "Hotel" }: CostChartProp
       </div>
       {breakEvenIdx >= 0 && (
         <p className="text-center text-sm text-muted-foreground">
-          🎯 Break-even bereikt in <span className="font-semibold text-primary">Jaar {breakEvenIdx + 1}</span>
+          Break-even bereikt in <span className="font-semibold text-primary">Jaar {breakEvenIdx + 1}</span>
         </p>
       )}
     </div>
