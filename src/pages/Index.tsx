@@ -80,6 +80,18 @@ export default function Index() {
     return () => io.disconnect();
   }, []);
 
+  // Kom je via een link met #calculator (ook vanaf een artikel) binnen, spring dan naar het begin
+  // van dat onderdeel zodra de pagina is opgebouwd; de browser doet dat te vroeg en komt dan verkeerd uit.
+  useEffect(() => {
+    const jump = () => {
+      const id = window.location.hash.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    const timers = [0, 250, 800].map(ms => window.setTimeout(jump, ms));
+    return () => timers.forEach(window.clearTimeout);
+  }, []);
+
   const handleChange = (updates: Partial<CalculatorInputs>) => {
     setHasInteracted(true);
     setEditedFields(prev => [...new Set([...prev, ...Object.keys(updates)])]);
