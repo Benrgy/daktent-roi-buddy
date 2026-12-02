@@ -10,6 +10,7 @@ export interface RouteMeta {
   description: string;
   canonical: string;
   h1: string;
+  breadcrumbLabel?: string;
   summary: string;
   faq?: { q: string; a: string }[];
   staticSections?: { heading: string; text: string }[];
@@ -125,6 +126,25 @@ export const routesMeta: RouteMeta[] = [
         "heading": "Moet ik dakdragers kopen als ik al dakrails heb?",
         "text": "Controleer welke dakdragers geschikt zijn voor jouw auto en de gekozen tent. Dakrails zijn niet hetzelfde als dakdragers. Vraag bij twijfel je leverancier of verhuurder welke bevestiging nodig is."
       }
+    ],
+  },
+  {
+    path: "/tweedehands-daktent",
+    title: "Tweedehands daktent kopen: wanneer is het goedkoper? | Rekenhulp",
+    description: "Is een gebruikte daktent echt voordeliger dan een nieuwe? Reken het uit met je eigen prijzen, restwaarde en reparaties, en zie waar je op let bij het bezichtigen.",
+    canonical: `${SITE_URL}/tweedehands-daktent`,
+    h1: "Tweedehands daktent: goedkoper dan nieuw?",
+    breadcrumbLabel: "Tweedehands daktent",
+    summary: "Een tweedehands daktent is goedkoper in aanschaf, maar niet altijd goedkoper per nacht. Het hangt af van hoe lang hij nog meegaat, wat je er later nog voor krijgt en wat je moet repareren of bijkopen. Met de rekenhulp hieronder zie je met je eigen bedragen welke keuze per nacht het minst kost.",
+    staticSections: [
+      { heading: "Wanneer is tweedehands slim?", text: "Als je nog niet zeker weet of kamperen met een daktent bij je past, beperk je met een gebruikte tent je risico: je betaalt minder en kunt hem later weer verkopen. Ook als je maar een paar jaar of een paar nachten per jaar gaat, telt een lage aankoopprijs zwaarder dan een lange levensduur." },
+      { heading: "Wanneer is nieuw slim?", text: "Ga je veel nachten per jaar en wil je de tent lang houden, dan verdeel je de hogere prijs over meer nachten. Je krijgt garantie, alle onderdelen zijn compleet en je weet hoe de tent is gebruikt en opgeslagen." },
+      { heading: "Waar let je op bij het bezichtigen?", text: "Doek: scheuren, vlekken, schimmel of een muffe geur, en vervaging door zon op de buitenhoes.\nNaden en waterdichtheid: vraag of de tent recent in de regen heeft gestaan zonder te lekken.\nRitsen en horren: laten ze soepel open en dicht en zitten er geen gaten in de horren?\nScharnieren, frame en bevestiging: geen verbogen delen, roest of ontbrekende bouten; let extra op roest als de tent aan zee is gebruikt.\nLadder: vergrendelingen werken en er ontbreekt niets.\nCompleetheid: matras, hoes, montagebeugels en handleiding aanwezig; losse onderdelen zijn soms lastig te krijgen.\nGeschiedenis: vraag hoe vaak de tent is gebruikt en hoe hij is opgeslagen. Bij een particuliere verkoop heb je meestal geen garantie." },
+    ],
+    faq: [
+      { q: "Is een tweedehands daktent altijd goedkoper?", a: "Nee. De aanschaf is lager, maar als de tent minder lang meegaat, je er minder voor terugkrijgt of je moet repareren, kan hij per nacht duurder uitvallen dan een nieuwe. Reken het uit met je eigen bedragen." },
+      { q: "Waar koop je een gebruikte daktent?", a: "Gebruikte daktenten worden aangeboden op marktplaatsen zoals Marktplaats, en sommige winkels verkopen showmodellen of demotenten. Let bij elke aankoop op de punten uit de controlelijst hierboven." },
+      { q: "Kan ik een daktent eerst huren?", a: "Ja, veel verhuurders bieden daktenten per week aan. Zo merk je of het bij je past voordat je koopt." },
     ],
   },
 ];

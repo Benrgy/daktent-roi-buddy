@@ -1,6 +1,14 @@
 import { motion } from "framer-motion";
 import { Sun, BedDouble, Package, Maximize2, Shield } from "lucide-react";
 import { trackPeterPenthouseClick } from "@/lib/analytics";
+import { Button } from "@/components/ui/button";
+
+export function PeterPenthouseCta() {
+  return <div className="not-prose space-y-3 my-6">
+    <p className="text-xs text-muted-foreground">Peter Penthouse staat op deze site uitgelicht. Links naar peter-penthouse.com bevatten een verwijzingscode.</p>
+    <Button asChild><a href="https://www.peter-penthouse.com/?ref=calculator" target="_blank" rel="noopener noreferrer" onClick={() => trackPeterPenthouseClick("spotlight_cta")}>Bekijk Peter Penthouse →</a></Button>
+  </div>;
+}
 
 const usps = [
   {

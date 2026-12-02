@@ -1,4 +1,7 @@
 # Taken
+- [x] Tweedehands-pagina, afzonderlijke rekenfunctie en tests toegevoegd met opgegeven teksten en voorbeeldwaarden.
+- [x] Gevraagde koppelingen, route-SEO, FAQ-schema, statische tekst, sitemap en llms.txt toegevoegd; bestaande sitemapdatums behouden omdat hun pagina-specifieke herkomst niet uit de code blijkt.
+- [x] Alle 40 tests, automatische build en lint geslaagd; eigen invoer, validatie, gelijke uitkomst, FAQ en koppelingen in desktop/mobiele browser gecontroleerd zonder browserfouten. Statische route-uitvoer via plugin-integratietests gecontroleerd; lokale dist bevat de nieuwe route niet. Niet gepubliceerd. Externe CI-status niet opvraagbaar via de beschikbare tools; geen handmatige push uitgevoerd.
 - [x] Kleine logo- en icoonbestanden geplaatst, fontlading naar head verplaatst en homepagefoto hoge laadprioriteit gegeven; 28 tests en automatische build OK, browser gecontroleerd zonder fetchpriority-waarschuwing, beide head-uitvoeren via routeplugin in tijdelijke dist gecontroleerd (project-dist niet beschikbaar).
 - [x] Tien reviewcorrecties uitgevoerd; 28 tests geslaagd, automatische build OK, calculatorinteractie, gekoppelde labels, FAQ-schema’s en mobiele headers gecontroleerd. Statische HTML via plugin-integratietests gecontroleerd (lokale dist-map niet beschikbaar).
 - [x] Route-eigen schema’s en letterlijke artikel-/FAQ-teksten toevoegen aan statische HTML; validatiefouten getest, 24 tests en automatische build geslaagd; statisch blok bevat 311 woorden.

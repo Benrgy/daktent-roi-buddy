@@ -42,7 +42,7 @@ it("writes all public route files with self-referencing URLs and preserves app l
             isPartOf: { "@type": "WebSite", name: "Daktent ROI Calculator", url: "https://daktentroicalculator.online/" } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://daktentroicalculator.online/" },
-            { "@type": "ListItem", position: 2, name: route.h1, item: route.canonical },
+            { "@type": "ListItem", position: 2, name: route.breadcrumbLabel ?? route.h1, item: route.canonical },
           ] },
           ...(getFaqSchema(route) ? [getFaqSchema(route)] : []),
         ]);

@@ -105,6 +105,7 @@ export default function DaktentHurenOfKopen() {
       <section id="kopen"><h2>Wanneer is kopen slim</h2><p>Kopen past bij vaste reisplannen en als je thuis ruimte hebt om de tent op te slaan.</p><ProsCons pros={["Je eigen tent beschikbaar voor je reisplannen", "Een vertrouwde uitrusting voor terugkerende reizen", "Dakdragers passend bij jouw auto uitzoeken"]} cons={["Opslagruimte thuis of betaalde stalling nodig", "De aanschaf betaal je vooraf", "Zelf verantwoordelijk voor onderhoud en verkoop"]} /></section>
       <section id="auto"><h2>Past een daktent op jouw auto?</h2><p>Controleer de maximale dakbelasting in het instructieboekje van je auto en tel het gewicht van tent en dakdragers op.</p></section>
       <section id="faq"><h2>Veelgestelde vragen over huren of kopen</h2><FAQ items={faqItems} /></section>
+      <p>Overweeg je een gebruikte tent? <a href="/tweedehands-daktent">Lees wanneer een tweedehands daktent goedkoper is.</a></p>
     </ArticleLayout>
   );
 }

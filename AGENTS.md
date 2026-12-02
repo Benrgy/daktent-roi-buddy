@@ -1,4 +1,6 @@
 # Architecture rules
+- Keep the new-versus-used tent model as a pure function in `src/lib/tweedehandsDaktent.ts`; isolate its editable examples from both existing calculators to prevent cross-model changes.
+- Export the compact Peter Penthouse CTA separately from the spotlight so articles can reuse its link and disclosure without importing promotional prices or claims.
 - Keep the rental-versus-purchase calculation as a pure function in `src/lib/hurenOfKopen.ts`, separate from the existing ROI calculator, so the two models do not affect each other.
 - Store attributed rental and purchase example prices in `src/data/prijzen.ts` and import them into the relevant articles, so examples share one source of truth.
 - Keep public route SEO, shared FAQ questions/answers and literal static article excerpts in `src/seo/routesMeta.ts`, consumed by the pages, client SEO hook and build-only Vite static-route plugin; validate route-specific canonical and JSON-LD output so browser and crawler FAQ content agree.
