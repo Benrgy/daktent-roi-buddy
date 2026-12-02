@@ -274,7 +274,7 @@ export default function Index() {
             <a href="/daktent-vs-hotel" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
               <span className="text-3xl mb-3 block">🏨</span>
               <h3 className="font-display text-lg font-bold text-foreground group-hover:text-primary transition-colors">Daktent vs Hotel</h3>
-              <p className="text-sm text-muted-foreground mt-1">Is een daktent écht goedkoper dan een hotel? Eerlijke vergelijking 2025.</p>
+              <p className="text-sm text-muted-foreground mt-1">Is een daktent écht goedkoper dan een hotel? Eerlijke vergelijking.</p>
               <span className="text-sm font-semibold text-primary mt-3 inline-block">Lees meer →</span>
             </a>
             <a href="/daktent-vs-camper" className="group block rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-primary/30 transition-all">
