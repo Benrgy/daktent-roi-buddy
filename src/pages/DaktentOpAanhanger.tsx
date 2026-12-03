@@ -31,7 +31,7 @@ const kostenVelden: { key: KostenVeld; label: string; hint: string }[] = [
   { key: "tentPrijs", label: "Prijs daktent", hint: "voorbeeldwaarde, zelfde als de hoofdcalculator" },
   { key: "dakdragersAuto", label: "Dakdragers voor de auto", hint: "voorbeeldwaarde, zelfde als de hoofdcalculator" },
   { key: "aanhangerPrijs", label: "Bagagewagen met deksel", hint: "voorbeeld: nieuwe Anssems GTB750 VT1, incl. btw. Heb je er al een? Vul 0 in." },
-  { key: "montageAanhanger", label: "Dwarsdragers en steunpoten op de aanhanger", hint: "schatting, vraag een offerte" },
+  { key: "montageAanhanger", label: "Dwarsdragers en steunpoten op de aanhanger", hint: "voorbeeld: RVS-dakdragers € 169,99 plus set van 2 steunpoten € 98, zelf monteren" },
   { key: "trailerPrijs", label: "Kant-en-klare daktenttrailer", hint: "voorbeeld: Daktent.nl-trailer standaard, incl. € 289 leges" },
 ];
 
@@ -226,6 +226,8 @@ export default function DaktentOpAanhanger() {
           <li><a href="https://wetten.overheid.nl/BWBR0004825/" target="_blank" rel="noopener">RVV 1990, artikel 21 en 22: maximumsnelheden</a></li>
           <li><a href="https://daktent.nl/product/daktenttrailer/" target="_blank" rel="noopener">Daktent.nl: prijs daktenttrailer en legeskosten</a> en <a href="https://daktent.nl/daktenttrailer/" target="_blank" rel="noopener">maten en gewichten</a> (verkoper)</li>
           <li><a href="https://www.marktplaats.nl/v/auto-diversen/aanhangers-en-bagagewagens/a1528884551-anssems-bagagewagen-gtb750-vt1-211x126x83cm" target="_blank" rel="noopener">Heudra Aanhangwagens: Anssems GTB750 VT1, € 3.339,60 incl. btw</a> (dealer, prijs bekeken op 4 december 2026)</li>
+          <li><a href="https://www.heudra-aanhangwagens.nl/accessoires/dakdragers-en-fietsendragers/" target="_blank" rel="noopener">Heudra Aanhangwagens: RVS-dakdragers 138 cm voor een Anssems-bagagewagen van 126 cm breed, vanaf € 169,99 incl. btw</a> (dealer, bekeken op 4 december 2026)</li>
+          <li><a href="https://www.aanhangwagendirect.nl/products/set-van-2-kantelbare-uitdraaibare-steunpoten-60-mm" target="_blank" rel="noopener">Aanhangwagendirect: set van twee uitdraaibare steunpoten, € 98 incl. btw</a> (webwinkel, actieprijs bekeken op 4 december 2026; normaal € 122)</li>
           <li><a href="https://www.reddit.com/r/rooftoptents/comments/1r1j75x/anyone_running_their_rooftop_tent_on_a_trailer/" target="_blank" rel="noopener">Reddit r/rooftoptents: daktent op een trailer in plaats van op de auto</a></li>
           <li><a href="https://www.reddit.com/r/kamperen/comments/1u7hjyf/advies_aanschaf_daktent/" target="_blank" rel="noopener">Reddit r/kamperen: advies aanschaf daktent</a></li>
         </ul>

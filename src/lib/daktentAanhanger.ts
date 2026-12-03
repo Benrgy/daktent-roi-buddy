@@ -45,7 +45,7 @@ export const aanhangerVoorbeeld: AanhangerKostenInput = {
   tentPrijs: 2000,
   dakdragersAuto: 350,
   aanhangerPrijs: 3340,
-  montageAanhanger: 350,
+  montageAanhanger: 268,
   trailerPrijs: 4388,
   jaren: 5,
   nachtenPerJaar: 20,

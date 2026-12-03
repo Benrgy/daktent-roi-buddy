@@ -28,9 +28,9 @@ describe("kosten van de drie routes", () => {
     const r = aanhangerKosten(voorbeeld)!;
     expect(r.nachten).toBe(100);
     expect(r.auto).toEqual({ aanschaf: 2350, perNacht: 23.5 });
-    expect(r.eigenAanhanger).toEqual({ aanschaf: 5690, perNacht: 56.9 });
+    expect(r.eigenAanhanger).toEqual({ aanschaf: 5608, perNacht: 56.08 });
     expect(r.trailer).toEqual({ aanschaf: 6388, perNacht: 63.88 });
-    expect(r.meerkostenAanhanger).toBe(3340);
+    expect(r.meerkostenAanhanger).toBe(3258);
     expect(r.meerkostenTrailer).toBe(4038);
   });
   it("een aanhanger die je al hebt kost 0 euro extra", () => {
