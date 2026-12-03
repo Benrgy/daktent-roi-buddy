@@ -9,6 +9,7 @@ import DaktentVsCamper from "./pages/DaktentVsCamper.tsx";
 import PeterPenthouse from "./pages/PeterPenthouse.tsx";
 import DaktentHurenOfKopen from "./pages/DaktentHurenOfKopen.tsx";
 import TweedehandsDaktent from "./pages/TweedehandsDaktent.tsx";
+import DaktentOpAanhanger from "./pages/DaktentOpAanhanger.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/peter-penthouse-daktent" element={<PeterPenthouse />} />
           <Route path="/daktent-huren-of-kopen" element={<DaktentHurenOfKopen />} />
           <Route path="/tweedehands-daktent" element={<TweedehandsDaktent />} />
+          <Route path="/daktent-op-aanhanger" element={<DaktentOpAanhanger />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

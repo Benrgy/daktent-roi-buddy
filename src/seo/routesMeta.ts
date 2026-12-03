@@ -147,6 +147,26 @@ export const routesMeta: RouteMeta[] = [
       { q: "Kan ik een daktent eerst huren?", a: "Ja, veel verhuurders bieden daktenten per week aan. Zo merk je of het bij je past voordat je koopt." },
     ],
   },
+  {
+    path: "/daktent-op-aanhanger",
+    title: "Daktent op aanhanger: kosten, rijbewijs en wanneer het slim is",
+    description: "Daktent op je auto, op een eigen aanhanger of op een kant-en-klare trailer? Reken uit wat elke route kost, welk rijbewijs je nodig hebt en waar je op let.",
+    canonical: `${SITE_URL}/daktent-op-aanhanger`,
+    h1: "Daktent op een aanhanger: slim of duur?",
+    breadcrumbLabel: "Daktent op aanhanger",
+    summary: "Een daktent op een aanhanger geeft je een vaste slaapplek op de camping, terwijl je overdag met de auto weg kunt zonder de tent in te klappen. Dat gemak kost wel geld: naast de tent betaal je voor een aanhanger of een speciale trailer. Met een aanhanger tot en met 750 kg mag je altijd rijden met rijbewijs B. Bij een zwaardere aanhanger hangt het af van het gewicht van auto en aanhanger samen. Reken hieronder beide uit.",
+    staticSections: [
+      { heading: "Wanneer is een aanhanger slim?", text: "Als je vaak meerdere dagen op dezelfde plek staat en overdag met de auto op pad wilt. Ook als je auto geen of te weinig daklast heeft, of als je het dak vrij wilt houden voor fietsen of een dakkoffer. Gebruikers die de overstap maakten noemen vooral het gemak: kamp blijft staan, auto is vrij." },
+      { heading: "Wanneer blijft de tent beter op de auto?", text: "Als je vooral rondtrekt en elke dag naar een nieuwe plek rijdt. Dan moet de tent toch elke ochtend dicht, en betaal je met een aanhanger extra voor iets wat je weinig gebruikt. Met een aanhanger rijd je bovendien maximaal 90 km per uur, op kleine campings is manoeuvreren lastiger en je auto verbruikt meer." },
+      { heading: "Waar let je op bij een eigen aanhanger?", text: "Draagvermogen: deksel of frame moet de tent plus de mensen erin kunnen dragen.\nDwarsdragers: monteer de tent op stevige dragers, net als op een autodak.\nSteunpoten: zet minstens twee uitdraaipoten, zodat de aanhanger niet kantelt als je instapt.\nHoogte en ladder: let op de totale hoogte en of de ladder past.\nTrekhaak: de toegestane kogeldruk en het trekgewicht van je auto bepalen wat je mag trekken." },
+    ],
+    faq: [
+      { q: "Welk rijbewijs heb ik nodig voor een aanhanger met daktent?", a: "Met rijbewijs B mag je een aanhanger tot en met 750 kg toegestane maximummassa trekken. Is de aanhanger zwaarder, dan mag het ook met B zolang auto en aanhanger samen niet boven 3.500 kg komen. Tot 4.250 kg samen heb je B+ (code 96) nodig, daarboven BE. Het gaat om de toegestane maximummassa op de kentekenbewijzen, niet om het werkelijke gewicht." },
+      { q: "Heeft een aanhanger met daktent een eigen kenteken nodig?", a: "Alleen als de toegestane maximummassa van de aanhanger meer dan 750 kg is. Dan krijgt hij een eigen gele kentekenplaat. Tot en met 750 kg hangt er een witte plaat met het kenteken van je auto aan." },
+      { q: "Hoe hard mag ik rijden met een daktentaanhanger?", a: "Met een personenauto en een aanhanger tot 3.500 kg geldt in Nederland een maximum van 90 km per uur. Waar een lagere snelheid geldt, zoals 80 km per uur op wegen buiten de bebouwde kom die geen autoweg of autosnelweg zijn, houd je je daaraan." },
+      { q: "Kan ik mijn eigen bagagewagen ombouwen?", a: "Vaak wel, als de deksel of het frame stevig genoeg is. Vraag de fabrikant hoeveel gewicht de deksel mag dragen en monteer dwarsdragers en steunpoten. Twijfel je, laat een daktentleverancier meekijken." },
+    ],
+  },
 ];
 
 export function getRouteMeta(path: string): RouteMeta {

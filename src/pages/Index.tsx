@@ -32,6 +32,7 @@ const guides = [
   { href: "/daktent-vs-camper", kind: "Vergelijking", title: "Daktent of camper", text: "Kopen tegenover huren, per reis gerekend." },
   { href: "/daktent-huren-of-kopen", kind: "Rekenhulp", title: "Huren of kopen", text: "Vanaf hoeveel nachten wordt kopen goedkoper?" },
   { href: "/tweedehands-daktent", kind: "Rekenhulp", title: "Tweedehands of nieuw", text: "Restwaarde en reparaties meegerekend." },
+  { href: "/daktent-op-aanhanger", kind: "Rekenhulp", title: "Daktent op aanhanger", text: "Kosten en welk rijbewijs je nodig hebt." },
   { href: "/peter-penthouse-daktent", kind: "Product", title: "Peter Penthouse", text: "Prijs, specificaties en kosten per nacht." },
 ];
 
@@ -258,7 +259,7 @@ export default function Index() {
       {/* VERDER REKENEN */}
       <section id="verder" className="max-w-6xl mx-auto px-4 sm:px-8 pt-16 md:pt-20 scroll-mt-4">
         <h2 className="font-display text-[26px] md:text-[32px] font-bold mb-5">Verder rekenen</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {guides.map((g) => (
             <a key={g.href} href={g.href} className="group flex sm:flex-col items-center sm:items-start justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 hover:border-primary/40 hover:shadow-md transition-all">
               <span>
@@ -322,6 +323,7 @@ export default function Index() {
               <a href="#calculator" className="hover:text-white">Daktent ROI-calculator</a>
               <a href="/daktent-huren-of-kopen" className="hover:text-white">Huren of kopen</a>
               <a href="/tweedehands-daktent" className="hover:text-white">Tweedehands of nieuw</a>
+              <a href="/daktent-op-aanhanger" className="hover:text-white">Daktent op aanhanger</a>
             </nav>
             <nav aria-label="Vergelijkingen" className="flex flex-col text-sm [&>a]:py-2">
               <span className="text-[#F4F5F1] font-semibold">Vergelijkingen</span>

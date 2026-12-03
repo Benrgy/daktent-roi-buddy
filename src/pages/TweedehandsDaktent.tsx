@@ -104,7 +104,7 @@ export default function TweedehandsDaktent() {
     </section>
     <section id="auto">
       <h2>Past hij op jouw auto?</h2>
-      <p>Controleer net als bij een nieuwe tent het dynamisch daklast van je auto en de dakdragers, en tel het gewicht van de tent en de dakdragers bij elkaar op. Meer hierover lees je op <a href="/daktent-huren-of-kopen">onze pagina over huren of kopen</a>.</p>
+      <p>Controleer net als bij een nieuwe tent het dynamisch daklast van je auto en de dakdragers, en tel het gewicht van de tent en de dakdragers bij elkaar op. Meer hierover lees je op <a href="/daktent-huren-of-kopen">onze pagina over huren of kopen</a>. Te weinig daklast? <a href="/daktent-op-aanhanger">Lees wat een daktent op een aanhanger kost.</a></p>
     </section>
     <section id="faq">
       <h2>Veelgestelde vragen</h2>
