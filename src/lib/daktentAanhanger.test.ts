@@ -33,10 +33,10 @@ describe("kosten van de drie routes", () => {
     expect(r.meerkostenAanhanger).toBe(3258);
     expect(r.meerkostenTrailer).toBe(4038);
   });
-  it("een aanhanger die je al hebt kost 0 euro extra", () => {
+  it("met een aanhanger die je al hebt tellen alleen de dragers en steunpoten", () => {
     const r = aanhangerKosten({ ...voorbeeld, aanhangerPrijs: 0 })!;
-    expect(r.eigenAanhanger.aanschaf).toBe(2350);
-    expect(r.meerkostenAanhanger).toBe(0);
+    expect(r.eigenAanhanger.aanschaf).toBe(2268);
+    expect(r.meerkostenAanhanger).toBe(-82);
   });
   it("weigert negatieve bedragen, minder dan 1 jaar of 1 nacht en lege invoer", () => {
     expect(aanhangerKosten({ ...voorbeeld, tentPrijs: -1 })).toBeNull();

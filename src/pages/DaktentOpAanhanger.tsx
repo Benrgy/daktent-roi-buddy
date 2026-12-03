@@ -22,6 +22,7 @@ const tocItems = [
 
 const euro = (value: number, decimals = 0) =>
   new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+const verschil = (bedrag: number) => (bedrag === 0 ? "evenveel als" : `${euro(Math.abs(bedrag))} ${bedrag > 0 ? "meer dan" : "minder dan"}`);
 const kg = (value: number) => `${new Intl.NumberFormat("nl-NL").format(value)} kg`;
 const inputClass = "w-full rounded-lg border border-input bg-card px-3 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
 const toNumber = (value: string) => (value.trim() === "" ? NaN : Number(value));
@@ -165,9 +166,7 @@ export default function DaktentOpAanhanger() {
                 ))}
               </div>
               <p role="status" className="font-semibold text-foreground">
-                {uitkomst.meerkostenAanhanger === 0
-                  ? "Met een aanhanger die je al hebt, kost de aanhangerroute niets extra tegenover de tent op je auto."
-                  : `Een eigen aanhanger kost ${euro(uitkomst.meerkostenAanhanger)} meer dan de tent op je auto, een kant-en-klare trailer ${euro(uitkomst.meerkostenTrailer)} meer.`}
+                {`Een eigen aanhanger kost ${verschil(uitkomst.meerkostenAanhanger)} de tent op je auto. Een kant-en-klare trailer kost ${verschil(uitkomst.meerkostenTrailer)} de tent op je auto.`}
               </p>
               <p className="text-sm text-muted-foreground">
                 Niet meegerekend: wat je de aanhanger later nog oplevert bij verkoop, en extra brandstof. Een aanhanger heb je wel vaker nodig
