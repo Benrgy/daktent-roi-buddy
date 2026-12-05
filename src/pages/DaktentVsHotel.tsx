@@ -33,7 +33,7 @@ export default function DaktentVsHotel() {
       headline: "Daktent vs hotel: wat is goedkoper? Eerlijke vergelijking",
       description: "Eerlijke vergelijking tussen daktent en hotel op kosten, comfort en flexibiliteit.",
       datePublished: "2025-03-15",
-      dateModified: "2026-10-31",
+      dateModified: "2026-12-05",
       author: { "@type": "Organization", name: "Daktent ROI Calculator" },
       publisher: { "@type": "Organization", name: "Daktent ROI Calculator" },
       mainEntityOfPage: "https://daktentroicalculator.online/daktent-vs-hotel",
@@ -48,7 +48,7 @@ export default function DaktentVsHotel() {
       subtitle="Is een daktent écht goedkoper dan een hotel? We rekenen het eerlijk voor."
       heroImage={heroImg}
       tocItems={tocItems}
-      publishDate="Maart 2025"
+      publishDate="Bijgewerkt december 2026"
       readTime="8 min"
       breadcrumbLabel="Daktent vs Hotel"
     >
@@ -116,7 +116,7 @@ export default function DaktentVsHotel() {
           Geen reserveringen nodig, geen check-in tijden, geen beschikbaarheidsproblemen in het hoogseizoen.
         </p>
         <p>
-          Vind je een mooi plekje aan een meer? Klap je tent uit in 2 minuten en je slaapt er. 
+          Vind je een mooi plekje aan een meer? Klap je tent in een paar minuten uit (gebruikers noemen tijden van <a href="https://www.campwerk.nl/ervaring-rapport-maand-beloningen-dak-tent/" target="_blank" rel="noopener">30 seconden tot een minuut</a> tot <a href="https://www.reddit.com/r/kamperen/comments/1u7hjyf/advies_aanschaf_daktent/" target="_blank" rel="noopener">ongeveer 3 minuten</a>) en je slaapt er. 
           Met een hotel ben je gebonden aan je boeking en locatie.
         </p>
         <ul>
@@ -184,7 +184,7 @@ export default function DaktentVsHotel() {
             pros={[
               "Kosten vergelijken op basis van jouw reisplannen",
               "Totale vrijheid in locatie en planning",
-              "In 2 minuten op- en afgebouwd",
+              "In een paar minuten op- en afgebouwd",
               "Unieke natuurervaring voor het hele gezin",
               "Milieuvriendelijker dan hotelovernachtingen",
               "Geen last-minute prijsopslag in hoogseizoen",
@@ -259,7 +259,7 @@ export default function DaktentVsHotel() {
         <div className="not-prose my-6 p-6 rounded-xl border-2 border-primary/20 bg-gradient-to-r from-card to-primary/5">
           <h3 className="font-display text-lg font-bold text-foreground mb-2">🏕️ Uitgelicht: Peter Penthouse Daktent</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Zoek je een daktent die het verschil maakt? De Peter Penthouse (€1.800 opgehaald, €1.950 bezorgd) wordt geleverd als compleet pakket: 
+            Zoek je een daktent die het verschil maakt? De Peter Penthouse (€1.750 opgehaald, €1.900 bezorgd) wordt geleverd als compleet pakket: 
             6 cm premium matras, 60W zonnepaneel met 20.000 mAh powerbank, 320 GSM waterdicht canvas en aluminium frame. 
             Geen verborgen kosten, geen upsells — plug & play.
           </p>

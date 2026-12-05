@@ -32,7 +32,7 @@ export default function DaktentVsCamper() {
       headline: "Daktent vs camper: eerlijke vergelijking op kosten en gemak",
       description: "Vergelijk daktent en camper op kosten, gemak en flexibiliteit.",
       datePublished: "2025-03-15",
-      dateModified: "2026-10-31",
+      dateModified: "2026-12-05",
       author: { "@type": "Organization", name: "Daktent ROI Calculator" },
       publisher: { "@type": "Organization", name: "Daktent ROI Calculator" },
       mainEntityOfPage: "https://daktentroicalculator.online/daktent-vs-camper",
@@ -47,7 +47,7 @@ export default function DaktentVsCamper() {
       subtitle="Koop je een daktent of huur je een camper? We vergelijken de kosten, het gemak en de flexibiliteit."
       heroImage={heroImg}
       tocItems={tocItems}
-      publishDate="Maart 2025"
+      publishDate="Bijgewerkt december 2026"
       readTime="9 min"
       breadcrumbLabel="Daktent vs Camper"
     >
@@ -91,7 +91,7 @@ export default function DaktentVsCamper() {
         
         <h3>Opbouwtijd</h3>
         <p>
-          Een moderne daktent klap je open in <strong>1-2 minuten</strong>. Hardshell-modellen zelfs in 30 seconden. 
+          Een daktent staat <strong>in een paar minuten</strong>: gebruikers noemen tijden van <a href="https://www.campwerk.nl/ervaring-rapport-maand-beloningen-dak-tent/" target="_blank" rel="noopener">30 seconden tot een minuut</a> tot <a href="https://www.reddit.com/r/kamperen/comments/1u7hjyf/advies_aanschaf_daktent/" target="_blank" rel="noopener">ongeveer 3 minuten</a>, afhankelijk van het type tent. 
           Bij een camper heb je geen opbouwtijd, maar je moet wel de hele camper rijden, parkeren en aansluiten.
         </p>
 
@@ -158,7 +158,7 @@ export default function DaktentVsCamper() {
               { label: "Parkeren in steden", daktent: "yes", alt: "no" },
               { label: "Eigen keuken", daktent: "no", alt: "yes" },
               { label: "Eigen toilet", daktent: "no", alt: "partial" },
-              { label: "Opbouwtijd", daktent: "1-2 min", alt: "0 min" },
+              { label: "Opbouwtijd", daktent: "paar minuten", alt: "0 min" },
               { label: "Brandstofverbruik", daktent: "Verbruik van jouw auto", alt: "Verbruik van jouw camper" },
               { label: "Stalling nodig", daktent: "no", alt: "yes" },
               { label: "Verzekering", daktent: "partial", alt: "Jouw verzekeringskosten" },
@@ -208,7 +208,7 @@ export default function DaktentVsCamper() {
               "Brandstofkosten vergelijken voor jouw auto en camper",
               "Parkeren en manoeuvreren zoals met een gewone auto",
               "Ideaal voor off-road en moeilijk bereikbare plekken",
-              "In 1-2 minuten opgebouwd — sneller dan een camper parkeren",
+              "In een paar minuten opgebouwd",
             ]}
             cons={[
               "Geen eigen keuken, toilet of douche (sanitair op camping)",
@@ -279,7 +279,7 @@ export default function DaktentVsCamper() {
         <div className="not-prose my-6 p-6 rounded-xl border-2 border-primary/20 bg-gradient-to-r from-card to-primary/5">
           <h3 className="font-display text-lg font-bold text-foreground mb-2">🏕️ Uitgelicht: Peter Penthouse Daktent</h3>
           <p className="text-sm text-muted-foreground mb-3">
-            De Peter Penthouse (€1.800 opgehaald, €1.950 bezorgd) wordt geleverd als pakket. 
+            De Peter Penthouse (€1.750 opgehaald, €1.900 bezorgd) wordt geleverd als pakket. 
             Ingebouwd 60W zonnepaneel, 6 cm premium matras, inklapbaar ontwerp — 
             en je auto blijft gewoon je auto.
           </p>

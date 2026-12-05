@@ -63,7 +63,7 @@ export default function PeterPenthouse() {
         headline: "Peter Penthouse daktent: review, prijs en kosten per nacht",
         description: "Prijs, specificaties, huren of kopen en de kosten per nacht van de Peter Penthouse daktent.",
         datePublished: "2026-10-17",
-        dateModified: "2026-10-17",
+        dateModified: "2026-12-05",
         author: { "@type": "Organization", name: "Daktent ROI Calculator" },
         publisher: { "@type": "Organization", name: "Daktent ROI Calculator" },
         mainEntityOfPage: PAGE_URL,
@@ -97,7 +97,7 @@ export default function PeterPenthouse() {
       heroImage={heroImg}
       heroAlt="Daktent op een auto bij zonsondergang (sfeerbeeld, niet de Peter Penthouse)"
       tocItems={tocItems}
-      publishDate="Oktober 2026"
+      publishDate="Bijgewerkt december 2026"
       readTime="7 min"
       breadcrumbLabel="Peter Penthouse daktent"
     >

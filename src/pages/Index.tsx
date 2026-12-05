@@ -282,7 +282,7 @@ export default function Index() {
           <div className="p-5 md:p-8">
             <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#8A5A12] mb-2">Uitgelicht · bevat verwijzingslink</p>
             <h2 className="font-display text-2xl md:text-[28px] font-bold mb-2">Peter Penthouse daktent</h2>
-            <p className="text-[#3D4A43] leading-relaxed mb-5">Compleet pakket met zonnepaneel, powerbank en 6 cm matras. € 1.800 bij ophalen in Soerendonk, € 1.950 bezorgd in Nederland en België.</p>
+            <p className="text-[#3D4A43] leading-relaxed mb-5">Compleet pakket met zonnepaneel, powerbank en 6 cm matras. € 1.750 bij ophalen in Soerendonk, € 1.900 bezorgd in Nederland en België.</p>
             <div className="flex flex-wrap items-center gap-3">
               <a href={PP_URL} target="_blank" rel="noopener sponsored" onClick={() => trackPeterPenthouseClick("home_uitgelicht")} className="inline-flex items-center min-h-[48px] px-5 rounded-xl bg-[#13221C] text-white font-semibold hover:bg-[#22382f]">
                 Bekijk bij Peter Penthouse

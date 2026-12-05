@@ -79,7 +79,7 @@ function HeroResult({ savings, breakEvenTrips, breakEvenMonths, savingsMultiplie
 
 function SmartInsight({ results, inputs }: { results: CalculatorResults; inputs: CalculatorInputs }) {
   const breakEvenYears = results.breakEvenMonths / 12;
-  const isPeterPenthouse = inputs.tentPrice === 1800 || inputs.tentPrice === 1950;
+  const isPeterPenthouse = inputs.tentPrice === 1750 || inputs.tentPrice === 1900;
 
   if (isPeterPenthouse && results.totalSavings > 0) {
     return (
@@ -293,7 +293,7 @@ export function ResultsSection({ results, inputs, onShare, isExample, onChoose }
         >
           <span>
             <span className="block text-[11px] font-semibold tracking-[0.1em] uppercase text-[#8A5A12]">Uitgelicht · bevat verwijzingslink</span>
-            <span className="block text-sm font-semibold text-foreground mt-0.5">Peter Penthouse daktent, compleet pakket vanaf € 1.800</span>
+            <span className="block text-sm font-semibold text-foreground mt-0.5">Peter Penthouse daktent, compleet pakket vanaf € 1.750</span>
           </span>
           <span className="flex-none text-sm font-bold text-primary group-hover:underline whitespace-nowrap">Bekijk →</span>
         </a>

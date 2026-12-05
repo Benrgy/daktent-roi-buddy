@@ -1,7 +1,7 @@
-// Door de gebruiker opgegeven voorbeelden, niet opnieuw gecontroleerd.
-export const CHECKED = "17 oktober 2026";
-export const PRICE_PICKUP = 1800;
-export const PRICE_DELIVERED = 1950;
+// Prijzen nagelezen bij de bron (peter-penthouse.com/kopen en daktrail.nl/huurprijzen) op de datum hieronder.
+export const CHECKED = "5 december 2026";
+export const PRICE_PICKUP = 1750;
+export const PRICE_DELIVERED = 1900;
 export const PETER_PENTHOUSE_SOURCE = "https://www.peter-penthouse.com/";
 export const RENTAL_EXAMPLE = {
   dailyPrice: 25,

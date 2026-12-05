@@ -99,10 +99,10 @@ export function PeterPenthouseSpotlight() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-xl bg-primary/5 border border-primary/15">
               <div>
                 <div className="flex items-baseline gap-2 mb-1">
-                  <span className="font-display text-3xl font-black text-foreground">€1.800</span>
+                  <span className="font-display text-3xl font-black text-foreground">€1.750</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Compleet pakket bij ophalen in Soerendonk — €1.950 bezorgd in NL en België. Duurzaam gebouwd met 320 GSM anti-rip canvas en aluminium frame.
+                  Compleet pakket bij ophalen in Soerendonk — €1.900 bezorgd in NL en België. Duurzaam gebouwd met 320 GSM anti-rip canvas en aluminium frame.
                 </p>
               </div>
               <a
