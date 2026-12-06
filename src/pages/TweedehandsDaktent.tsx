@@ -122,6 +122,8 @@ export default function TweedehandsDaktent() {
       <ul>
         <li><a href="https://forum.expeditionportal.com/goto/post?id=2646989" target="_blank" rel="noopener">Expedition Portal-forum: Used RTT's - what to look for?</a></li>
         <li><a href="https://www.campwerk.co.uk/?p=132682" target="_blank" rel="noopener">Campwerk: tweedehands daktent kopen</a> (verkoper van nieuwe daktenten)</li>
+        <li><a href="https://tentopdak.nl/blog/zo-onderhoud-je-je-daktent-en-gaat-ie-jaren-mee/" target="_blank" rel="noopener">TENTOPDAK.nl: zo onderhoud je je daktent</a> (verkoper; gasveren en schoonmaken)</li>
+        <li><a href="https://vdlhapro.com/nieuws/hoe-zorg-je-dat-je-matras-droog-blijft-in-een-daktent/" target="_blank" rel="noopener">VDL Hapro: hoe zorg je dat je matras droog blijft in een daktent?</a> (fabrikant; schimmel onder het matras)</li>
       </ul>
     </section>
     <p><a href="/#calculator">Naar de hoofdcalculator →</a></p>
